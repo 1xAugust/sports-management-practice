@@ -31,4 +31,7 @@ Import postman/TH1.postman_collection.json vào Postman và chạy theo thứ t�
 
 ## Nguồn tham khảo
 
-Đề TH1 và [Sports Management System của nhóm](https://github.com/vunghia54/sports-management-system). Phiên bản TH1 được tái dựng theo phạm vi bài thực hành với hỗ trợ AI, không phải commit lịch sử gốc.
+- Đề bài thực hành số 1 của giảng viên.
+- [Mã nguồn hệ thống quản lý thi đấu thể thao – Nhóm 12](https://github.com/vunghia54/sports-management-system).
+
+Athlete Service được xây dựng dựa trên cấu trúc và nghiệp vụ của dự án nhóm, điều chỉnh theo phạm vi TH1 với hỗ trợ AI.
