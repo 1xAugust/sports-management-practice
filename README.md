@@ -34,4 +34,4 @@ Import postman/TH1.postman_collection.json vào Postman và chạy theo thứ t�
 - Đề bài thực hành số 1 của giảng viên.
 - [Mã nguồn hệ thống quản lý thi đấu thể thao – Nhóm 12](https://github.com/vunghia54/sports-management-system).
 
-Athlete Service được xây dựng dựa trên cấu trúc và nghiệp vụ của dự án nhóm, phù hợp với phạm vi và yêu cầu của bài thực hành số 1.
+Athlete Service được xây dựng dựa trên cấu trúc và nghiệp vụ của dự án nhóm với sự hỗ trợ của AI, phù hợp với phạm vi và yêu cầu của bài thực hành số 1.
