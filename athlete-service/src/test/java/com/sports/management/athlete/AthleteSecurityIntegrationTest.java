@@ -21,6 +21,11 @@ class AthleteSecurityIntegrationTest {
         Long id=repo.save(athlete).getId();
         String own=TestJwt.token("user01","USER",900),other=TestJwt.token("user02","USER",900);
         mvc.perform(get("/api/v1/athletes/"+id)).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/v1/athletes/"+id+"/eligibility")).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/v1/athletes/"+id+"/eligibility").header("Authorization",own))
+            .andExpect(status().isOk()).andExpect(jsonPath("$.eligible").value(true)).andExpect(jsonPath("$.athleteId").value(id.intValue()));
+        mvc.perform(get("/api/v1/athletes/"+id+"/eligibility").header("Authorization",other)).andExpect(status().isForbidden());
+        mvc.perform(get("/api/v1/athletes/"+id+"/eligibility?delayMs=5000").header("Authorization",own)).andExpect(status().isBadRequest());
         mvc.perform(get("/api/v1/athletes/"+id).header("Authorization","Bearer invalid")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/v1/athletes/"+id).header("Authorization",TestJwt.token("user01","USER",-60))).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/v1/athletes/"+id).header("Authorization",own)).andExpect(status().isOk());

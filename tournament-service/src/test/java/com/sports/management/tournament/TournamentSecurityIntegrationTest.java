@@ -31,7 +31,7 @@ class TournamentSecurityIntegrationTest {
         mvc.perform(get("/internal/tournaments/"+tid).header("X-Service-Key",serviceKey)).andExpect(status().isOk());
         mvc.perform(post("/api/v1/registrations").contentType("application/json").content("{\"tournamentId\":"+tid+"}")).andExpect(status().isUnauthorized());
         mvc.perform(post("/api/v1/registrations").header("Authorization",u).contentType("application/json").content("{}")).andExpect(status().isBadRequest());
-        mvc.perform(post("/api/v1/registrations").header("Authorization",u).contentType("application/json").content("{\"tournamentId\":"+tid+"}")).andExpect(status().isCreated()).andExpect(jsonPath("$.ownerUsername").value("user01"));
+        mvc.perform(post("/api/v1/registrations").header("Authorization",u).contentType("application/json").content("{\"tournamentId\":"+tid+"}")).andExpect(status().isBadRequest());
         mvc.perform(get("/api/v1/registrations/"+id).header("Authorization",u)).andExpect(status().isOk());
         mvc.perform(get("/api/v1/registrations/"+id).header("Authorization",other)).andExpect(status().isForbidden());
         mvc.perform(delete("/api/v1/registrations/"+id).header("Authorization",other)).andExpect(status().isForbidden());

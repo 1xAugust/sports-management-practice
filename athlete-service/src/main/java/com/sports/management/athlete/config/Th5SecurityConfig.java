@@ -56,6 +56,7 @@ public class Th5SecurityConfig {
                 .requestMatchers("/v3/api-docs/**","/swagger-ui/**","/swagger-ui.html").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/athletes/hello", "/api/v1/athletes/info").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/athletes", "/api/v1/athletes/statistics").hasAnyRole("ADMIN","ORGANIZER")
+                .requestMatchers(HttpMethod.GET, "/api/v1/athletes/{id}/eligibility").hasRole("USER")
                 .requestMatchers(HttpMethod.GET, "/api/v1/athletes/{id}").hasAnyRole("ADMIN","ORGANIZER","USER")
                 .requestMatchers(HttpMethod.POST, "/api/v1/athletes").hasAnyRole("ADMIN","ORGANIZER","USER")
                 .requestMatchers(HttpMethod.PUT, "/api/v1/athletes/{id}").hasAnyRole("ADMIN","ORGANIZER")
