@@ -103,4 +103,4 @@ GitHub Actions run #1: [48075858214](https://github.com/1xAugust/sports-manageme
 - TH4.pdf của giảng viên: Quản lý dữ liệu và kết nối dịch vụ, mục 1–10.
 - Repository đề tài Nhóm 12: https://github.com/vunghia54/sports-management-system
 - Mã nguồn và kết quả CI trên nhánh th4.
-- 35 ảnh thực nghiệm do sinh viên cung cấp ngày 08/12/2026; bản Word/PDF chứa ảnh được phát hành riêng để tải về.
+- 35 ảnh thực nghiệm do sinh viên cung cấp ngày 08/12/2026; [Word](Bao_cao_TH4.docx), [PDF](Bao_cao_TH4.pdf) và [35 ảnh minh chứng](Minh_chung_TH4/README.md) được lưu trong repository.

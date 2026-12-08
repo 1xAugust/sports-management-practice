@@ -26,13 +26,13 @@ Mỗi bài có báo cáo Word, PDF, kết quả kiểm thử và ảnh minh ch�
 | TH2 | 25/25 assertions PASS (17 request) | [Word](docs/Bao_cao_TH2.docx) | [PDF](docs/Bao_cao_TH2.pdf) | [8 ảnh và bảng kết quả](docs/Minh_chung/README.md) |
 | TH3 | 27/27 assertions PASS (13 request) | [Word](docs/Bao_cao_TH3.docx) | [PDF](docs/Bao_cao_TH3.pdf) | [6 ảnh và bảng kết quả](docs/Minh_chung_TH3/README.md) |
 
-| TH4 | 27 assertions PASS, 1 request lỗi gửi; curl kiểm tra lại HTTP 200; 3/3 transaction tests và 3/3 CI jobs PASS | Bản tải riêng | Bản tải riêng | [Báo cáo Markdown](docs/bao-cao-th4.md) |
+| TH4 | 27 assertions PASS, 1 request lỗi gửi; curl kiểm tra lại HTTP 200; 3/3 transaction tests và 3/3 CI jobs PASS | [Word](docs/Bao_cao_TH4.docx) | [PDF](docs/Bao_cao_TH4.pdf) | [35 ảnh minh chứng](docs/Minh_chung_TH4/README.md) |
 
-Các báo cáo và ảnh TH1–TH3 được lưu trực tiếp trong repository. Để chạy đúng bộ kiểm thử của từng bài, checkout nhánh tương ứng; Trên th4, API kế thừa hợp đồng TH3 nhưng dùng database; các hướng dẫn RAM bên dưới chỉ áp dụng khi checkout nhánh th1/th2/th3.
+Các báo cáo và ảnh TH1–TH4 được lưu trực tiếp trong repository. Để chạy đúng bộ kiểm thử của từng bài, checkout nhánh tương ứng; Trên th4, API kế thừa hợp đồng TH3 nhưng dùng database; các hướng dẫn RAM bên dưới chỉ áp dụng khi checkout nhánh th1/th2/th3.
 
 ## TH4 – Quản lý dữ liệu và kết nối dịch vụ
 
-- [Báo cáo thực nghiệm](docs/bao-cao-th4.md) · [Thiết kế dữ liệu và dịch vụ](docs/data-and-service-design.md) · [Hướng dẫn chạy](docs/TH4-RUN.md).
+- [Word](docs/Bao_cao_TH4.docx) · [PDF](docs/Bao_cao_TH4.pdf) · [35 ảnh minh chứng](docs/Minh_chung_TH4/README.md) · [Báo cáo thực nghiệm](docs/bao-cao-th4.md) · [Thiết kế dữ liệu và dịch vụ](docs/data-and-service-design.md) · [Hướng dẫn chạy](docs/TH4-RUN.md).
 - PostgreSQL 16: `docker compose -f compose.th4.yml up -d`. Athlete 8086/DB 5433, Tournament 8081/DB 5434, Match 8082/DB 5435. Database mới rỗng, tạo dữ liệu qua API.
 - Chạy ba service bằng `mvn -f <service>-service/pom.xml spring-boot:run` tại thư mục gốc, mỗi service một terminal.
 - Import `postman/TH4.postman_collection.json`; chạy A–E theo điều kiện stop/restart provider, không chạy cả collection cùng lúc. Nhóm D có 1 lỗi gửi request khi restart; curl sau đó xác nhận HTTP 200. Không tính lỗi gửi request là assertion fail.
