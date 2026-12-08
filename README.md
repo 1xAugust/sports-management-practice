@@ -1,4 +1,4 @@
-# Sports Management Practice – TH1 đến TH4
+# Sports Management Practice – TH1 đến TH5
 
 Học phần **Phát triển phần mềm hướng dịch vụ** – Đề tài **Hệ thống quản lý thi đấu thể thao (Sports Management System)**.
 
@@ -11,6 +11,8 @@ Các nhánh TH1–TH3 lưu phiên bản đã kiểm thử; nhánh `th4` bổ sun
 | [th3](https://github.com/1xAugust/sports-management-practice/tree/th3) | TH3 | RESTful API nâng cao cho Athlete Service: validation, error handling, search, filter, sort, pagination, PUT/PATCH và OpenAPI |
 
 | [th4](https://github.com/1xAugust/sports-management-practice/tree/th4) | TH4 | PostgreSQL riêng từng service, JPA, CRUD, transaction, REST integration |
+
+| [th5](https://github.com/1xAugust/sports-management-practice/tree/th5) | TH5 | Auth, BCrypt, JWT RS256, RBAC, ownership và service credential |
 
 Nguồn tham khảo nghiệp vụ và cấu trúc: [Sports Management System của Nhóm 12](https://github.com/vunghia54/sports-management-system). Các bài thực hành được điều chỉnh theo phạm vi của đề bài, trên cùng đề tài quản lý thi đấu thể thao.
 
@@ -29,6 +31,12 @@ Mỗi bài có báo cáo Word, PDF, kết quả kiểm thử và ảnh minh ch�
 | TH4 | 27 assertions PASS, 1 request lỗi gửi; curl kiểm tra lại HTTP 200; 3/3 transaction tests và 3/3 CI jobs PASS | [Word](docs/Bao_cao_TH4.docx) | [PDF](docs/Bao_cao_TH4.pdf) | [35 ảnh minh chứng](docs/Minh_chung_TH4/README.md) |
 
 Các báo cáo và ảnh TH1–TH4 được lưu trực tiếp trong repository. Để chạy đúng bộ kiểm thử của từng bài, checkout nhánh tương ứng; Trên th4, API kế thừa hợp đồng TH3 nhưng dùng database; các hướng dẫn RAM bên dưới chỉ áp dụng khi checkout nhánh th1/th2/th3.
+
+## TH5 – Dịch vụ xác thực và bảo mật
+
+- [Hướng dẫn TH5](docs/TH5-RUN.md) · [Yêu cầu](security-design/security-requirements.md) · [Ma trận quyền](security-design/role-permission-matrix.md) · [Thiết kế API](security-design/api-security-design.md) · [Postman](security-design/postman-collection.json) · [Bảng test](security-design/test-results.md).
+- Auth 8083/auth_db 5437, Athlete 8086, Tournament 8081, Match 8082. JWT RS256 15 phút; khóa local, không commit.
+- Chưa có kết quả Postman thực nghiệm TH5. Hướng dẫn TH4 bên dưới chỉ chạy trên branch th4.
 
 ## TH4 – Quản lý dữ liệu và kết nối dịch vụ
 
