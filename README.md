@@ -100,7 +100,7 @@ Sau khi khởi động service, chạy collection và lưu ảnh kết quả th�
 - Báo cáo nội dung TH3: [docs/bao-cao-th3.md](docs/bao-cao-th3.md).
 - Kiểm thử tích hợp: `athlete-service/src/test/java/com/sports/management/athlete/AthleteApiIntegrationTest.java`.
 - Chạy kiểm thử: `cd athlete-service` rồi `mvn clean verify`.
-- GitHub Actions tự động build và kiểm thử trên nhánh `th3`; chỉ ghi nhận PASS khi workflow thực tế hoàn tất thành công.
+- GitHub Actions tự động build và kiểm thử trên nhánh `th3`. Run #1 ngày 08/12/2026 đã thành công: 1 test, 0 failures, 0 errors. [Xem kết quả workflow](https://github.com/1xAugust/sports-management-practice/actions/runs/47991638174).
 
 ### 8. Lưu ý
 
