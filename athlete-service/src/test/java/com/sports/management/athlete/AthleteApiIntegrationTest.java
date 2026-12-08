@@ -1,6 +1,12 @@
 package com.sports.management.athlete;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.springframework.test.context.ActiveProfiles;
+import com.sports.management.athlete.repository.AthleteRepository;
+import com.sports.management.athlete.model.Athlete;
+import java.time.LocalDate;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -20,11 +26,32 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * Mỗi lần chạy tạo mới ApplicationContext nên dữ liệu mẫu được khởi tạo lại.
  */
 @SpringBootTest
+@ActiveProfiles("test")
 @AutoConfigureMockMvc
 class AthleteApiIntegrationTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private AthleteRepository repository;
+
+    @BeforeEach
+    void seedTestDatabase() {
+        repository.deleteAll();
+        repository.saveAll(List.of(
+            athlete("Nguyen Van An", "MALE", "0901234567"),
+            athlete("Nguyen Thi Hoa", "FEMALE", "0912345678"),
+            athlete("Tran Minh Quan", "MALE", "0923456789"),
+            athlete("Le Thu Ha", "FEMALE", "0934567890"),
+            athlete("Pham Quoc Bao", "MALE", "0945678901")
+        ));
+    }
+
+    private Athlete athlete(String name, String gender, String phone) {
+        return new Athlete(null, name, LocalDate.of(2001, 1, 1), gender, null, phone,
+                null, "Vietnam", null, "QUALIFIED");
+    }
 
     @Test
     void shouldSupportAdvancedAthleteRestApiFlow() throws Exception {
@@ -111,6 +138,7 @@ class AthleteApiIntegrationTest {
                 .matcher(createResult.getResponse().getContentAsString());
         assertTrue(idMatcher.find(), "Response tạo mới phải chứa ID");
         String athleteId = idMatcher.group(1);
+        assertTrue(repository.findById(Long.valueOf(athleteId)).isPresent(), "POST must persist in database");
 
         mockMvc.perform(get("/api/v1/athletes/{id}", athleteId))
                 .andExpect(status().isOk())

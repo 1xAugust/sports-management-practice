@@ -1,10 +1,16 @@
 package com.sports.management.tournament.model;
 
+import jakarta.persistence.*;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
+@Entity
+@Table(name = "tournaments")
 public class Tournament {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @NotBlank(message = "Tournament name is required")
     private String name;

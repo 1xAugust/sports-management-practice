@@ -9,10 +9,14 @@ import org.springframework.web.server.ResponseStatusException;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.*;
-import java.util.concurrent.atomic.AtomicLong;
-import java.util.stream.Collectors;
+import com.sports.management.athlete.repository.AthleteRepository;
+import org.springframework.data.domain.*;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.transaction.annotation.Transactional;
+import jakarta.persistence.criteria.Predicate;
 
 @Service
+@Transactional
 public class AthleteService {
 
     private static final Set<String> SORT_FIELDS = Set.of(
@@ -23,30 +27,24 @@ public class AthleteService {
             "phone", "email", "nationality", "avatarUrl", "healthStatus"
     );
 
-    private final List<Athlete> athletes = new ArrayList<>();
-    private final AtomicLong nextId = new AtomicLong(6);
+    private final AthleteRepository repository;
 
-    public AthleteService() {
-        athletes.add(seed(1L, "Nguyen Van An", LocalDate.of(2001, 5, 10), "MALE", "0901234567", "an@example.com", "QUALIFIED"));
-        athletes.add(seed(2L, "Nguyen Thi Hoa", LocalDate.of(2002, 6, 15), "FEMALE", "0912345678", "hoa@example.com", "QUALIFIED"));
-        athletes.add(seed(3L, "Tran Minh Quan", LocalDate.of(2000, 1, 20), "MALE", "0923456789", "quan@example.com", "QUALIFIED"));
-        athletes.add(seed(4L, "Le Thu Ha", LocalDate.of(2003, 3, 22), "FEMALE", "0934567890", "ha@example.com", "TEMPORARILY_SUSPENDED"));
-        athletes.add(seed(5L, "Pham Quoc Bao", LocalDate.of(1999, 12, 2), "MALE", "0945678901", "bao@example.com", "QUALIFIED"));
+    public AthleteService(AthleteRepository repository) {
+        this.repository = repository;
     }
 
-    private Athlete seed(Long id, String name, LocalDate dob, String gender, String phone, String email, String healthStatus) {
-        return new Athlete(id, name, dob, gender, null, phone, email, "Vietnam", null, healthStatus);
+    @Transactional(readOnly = true)
+    public List<Athlete> getAllAthletes() {
+        return repository.findAll();
     }
 
-    public synchronized List<Athlete> getAllAthletes() {
-        return new ArrayList<>(athletes);
+    @Transactional(readOnly = true)
+    public Athlete getAthleteById(Long id) {
+        return repository.findById(id).orElse(null);
     }
 
-    public synchronized Athlete getAthleteById(Long id) {
-        return athletes.stream().filter(a -> Objects.equals(a.getId(), id)).findFirst().orElse(null);
-    }
-
-    public synchronized PageResponse<Athlete> searchAthletes(
+    @Transactional(readOnly = true)
+    public PageResponse<Athlete> searchAthletes(
             String name, String keyword, String gender, String healthStatus,
             int page, int size, String sort) {
 
@@ -77,53 +75,50 @@ public class AthleteService {
         String normalizedGender = normalize(gender);
         String normalizedHealth = normalize(healthStatus);
 
-        List<Athlete> filtered = athletes.stream()
-                .filter(a -> normalizedName == null || lower(a.getFullName()).contains(normalizedName))
-                .filter(a -> normalizedKeyword == null ||
-                        lower(a.getFullName()).contains(normalizedKeyword) ||
-                        lower(a.getPhone()).contains(normalizedKeyword) ||
-                        lower(a.getEmail()).contains(normalizedKeyword))
-                .filter(a -> normalizedGender == null || lower(a.getGender()).equals(normalizedGender))
-                .filter(a -> normalizedHealth == null || lower(a.getHealthStatus()).equals(normalizedHealth))
-                .sorted(comparatorFor(sortField, direction))
-                .collect(Collectors.toList());
-
-        long totalElements = filtered.size();
-        int totalPages = (int) Math.ceil((double) totalElements / size);
-        long fromLong = (long) page * size;
-        int fromIndex = (int) Math.min(fromLong, totalElements);
-        int toIndex = Math.min(fromIndex + size, filtered.size());
-        List<Athlete> content = new ArrayList<>(filtered.subList(fromIndex, toIndex));
-
-        return new PageResponse<>(content, page, size, totalElements, totalPages);
-    }
-
-    private Comparator<Athlete> comparatorFor(String field, String direction) {
-        Comparator<Athlete> comparator = switch (field) {
-            case "fullName" -> Comparator.comparing(Athlete::getFullName, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
-            case "dateOfBirth" -> Comparator.comparing(Athlete::getDateOfBirth, Comparator.nullsLast(Comparator.naturalOrder()));
-            case "gender" -> Comparator.comparing(Athlete::getGender, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
-            case "phone" -> Comparator.comparing(Athlete::getPhone, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
-            case "nationality" -> Comparator.comparing(Athlete::getNationality, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
-            case "healthStatus" -> Comparator.comparing(Athlete::getHealthStatus, Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
-            default -> Comparator.comparing(Athlete::getId, Comparator.nullsLast(Comparator.naturalOrder()));
+        Sort.Order order = new Sort.Order("desc".equals(direction) ? Sort.Direction.DESC : Sort.Direction.ASC, sortField);
+        if (!Set.of("id", "dateOfBirth").contains(sortField)) order = order.ignoreCase();
+        Pageable pageable = PageRequest.of(page, size, Sort.by(order));
+        Specification<Athlete> spec = (root, query, cb) -> {
+            List<Predicate> conditions = new ArrayList<>();
+            if (normalizedName != null) conditions.add(cb.like(cb.lower(root.get("fullName")), likePattern(normalizedName), '\\'));
+            if (normalizedKeyword != null) {
+                String pattern = likePattern(normalizedKeyword);
+                conditions.add(cb.or(cb.like(cb.lower(root.get("fullName")), pattern, '\\'),
+                        cb.like(cb.lower(root.get("phone")), pattern, '\\'),
+                        cb.like(cb.lower(root.get("email")), pattern, '\\')));
+            }
+            if (normalizedGender != null) conditions.add(cb.equal(cb.lower(root.get("gender")), normalizedGender));
+            if (normalizedHealth != null) conditions.add(cb.equal(cb.lower(root.get("healthStatus")), normalizedHealth));
+            return cb.and(conditions.toArray(Predicate[]::new));
         };
-        return "desc".equals(direction) ? comparator.reversed() : comparator;
+        Page<Athlete> result;
+        if (normalizedName != null && normalizedKeyword == null && normalizedGender == null && normalizedHealth == null) {
+            result = repository.findByFullNameContainingIgnoreCase(normalizedName, pageable);
+        } else if (normalizedGender != null && normalizedName == null && normalizedKeyword == null && normalizedHealth == null) {
+            result = repository.findByGenderIgnoreCase(normalizedGender, pageable);
+        } else {
+            result = repository.findAll(spec, pageable);
+        }
+        return new PageResponse<>(result.getContent(), result.getNumber(), result.getSize(),
+                result.getTotalElements(), result.getTotalPages());
     }
 
-    public synchronized Athlete createAthlete(Athlete athlete) {
-        athlete.setId(nextId.getAndIncrement());
+    private String likePattern(String input) {
+        return "%" + input.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%";
+    }
+
+    public Athlete createAthlete(Athlete athlete) {
+        athlete.setId(null);
         if (athlete.getNationality() == null || athlete.getNationality().isBlank()) {
             athlete.setNationality("Vietnam");
         }
         if (athlete.getHealthStatus() == null || athlete.getHealthStatus().isBlank()) {
             athlete.setHealthStatus("QUALIFIED");
         }
-        athletes.add(athlete);
-        return athlete;
+        return repository.save(athlete);
     }
 
-    public synchronized Athlete updateAthlete(Long id, Athlete updated) {
+    public Athlete updateAthlete(Long id, Athlete updated) {
         Athlete existing = getAthleteById(id);
         if (existing == null) return null;
         existing.setFullName(updated.getFullName());
@@ -138,7 +133,7 @@ public class AthleteService {
         return existing;
     }
 
-    public synchronized Athlete patchAthlete(Long id, Map<String, Object> updates) {
+    public Athlete patchAthlete(Long id, Map<String, Object> updates) {
         Athlete existing = getAthleteById(id);
         if (existing == null) return null;
         if (updates == null || updates.isEmpty()) {
@@ -221,18 +216,22 @@ public class AthleteService {
         target.setHealthStatus(source.getHealthStatus());
     }
 
-    public synchronized boolean deleteAthlete(Long id) {
-        return athletes.removeIf(a -> Objects.equals(a.getId(), id));
+    public boolean deleteAthlete(Long id) {
+        Athlete existing = getAthleteById(id);
+        if (existing == null) return false;
+        repository.delete(existing);
+        return true;
     }
 
-    public synchronized Map<String, Object> getStatistics() {
-        long male = athletes.stream().filter(a -> "MALE".equalsIgnoreCase(a.getGender())).count();
-        long female = athletes.stream().filter(a -> "FEMALE".equalsIgnoreCase(a.getGender())).count();
+    public Map<String, Object> getStatistics() {
+        long male = repository.countByGenderIgnoreCase("MALE");
+        long female = repository.countByGenderIgnoreCase("FEMALE");
+        long total = repository.count();
         Map<String, Object> stats = new LinkedHashMap<>();
-        stats.put("total", athletes.size());
+        stats.put("total", total);
         stats.put("male", male);
         stats.put("female", female);
-        stats.put("other", athletes.size() - male - female);
+        stats.put("other", total - male - female);
         return stats;
     }
 

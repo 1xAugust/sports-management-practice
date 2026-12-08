@@ -1,22 +1,52 @@
 package com.sports.management.tournament.service;
+
 import com.sports.management.tournament.model.Tournament;
+import com.sports.management.tournament.repository.TournamentRepository;
 import com.sports.management.exception.ResourceNotFoundException;
 import org.springframework.stereotype.Service;
-import java.time.LocalDate;
-import java.util.*;
-import java.util.concurrent.atomic.AtomicLong;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
+import java.util.List;
+
 @Service
+@Transactional
 public class TournamentService {
-    private final List<Tournament> tournaments = new ArrayList<>();
-    private final AtomicLong nextId = new AtomicLong(2);
-    public TournamentService() {
-        tournaments.add(new Tournament(1L, "Giai bong da sinh vien", "Giai dau mau", LocalDate.of(2026,12,1), LocalDate.of(2026,12,31), "Ha Noi", LocalDate.of(2026,11,1), LocalDate.of(2026,11,30), "OPEN"));
+    private final TournamentRepository repository;
+    public TournamentService(TournamentRepository repository) { this.repository = repository; }
+
+    @Transactional(readOnly = true)
+    public List<Tournament> getAllTournaments() { return repository.findAll(); }
+
+    @Transactional(readOnly = true)
+    public Tournament getTournamentById(Long id) {
+        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Tournament not found with id: " + id));
     }
-    public synchronized List<Tournament> getAllTournaments() { return new ArrayList<>(tournaments); }
-    public synchronized Tournament getTournamentById(Long id) {
-        return tournaments.stream().filter(t -> t.getId().equals(id)).findFirst().orElseThrow(() -> new ResourceNotFoundException("Tournament not found with id: " + id));
+
+    private void validate(Tournament t) {
+        if (t.getStartDate() == null || t.getEndDate() == null ||
+                t.getRegistrationStartDate() == null || t.getRegistrationEndDate() == null ||
+                t.getEndDate().isBefore(t.getStartDate()) ||
+                t.getRegistrationEndDate().isBefore(t.getRegistrationStartDate()) ||
+                t.getRegistrationEndDate().isAfter(t.getStartDate())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid tournament or registration dates");
+        }
     }
-    public synchronized Tournament createTournament(Tournament t) {
-        t.setId(nextId.getAndIncrement()); tournaments.add(t); return t;
+
+    public Tournament createTournament(Tournament t) {
+        validate(t);
+        t.setId(null);
+        return repository.save(t);
+    }
+
+    public Tournament updateTournament(Long id, Tournament t) {
+        getTournamentById(id);
+        validate(t);
+        t.setId(id);
+        return repository.save(t);
+    }
+
+    public void deleteTournament(Long id) {
+        repository.delete(getTournamentById(id));
     }
 }

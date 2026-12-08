@@ -18,4 +18,6 @@ public class TournamentController {
         return service.getTournamentById(id);
     }
     @PostMapping public ResponseEntity<Tournament> createTournament(@Valid @RequestBody Tournament t) { return ResponseEntity.status(HttpStatus.CREATED).body(service.createTournament(t)); }
+    @PutMapping("/{id}") public Tournament updateTournament(@PathVariable Long id, @Valid @RequestBody Tournament t) { return service.updateTournament(id, t); }
+    @DeleteMapping("/{id}") public ResponseEntity<Void> deleteTournament(@PathVariable Long id) { service.deleteTournament(id); return ResponseEntity.noContent().build(); }
 }

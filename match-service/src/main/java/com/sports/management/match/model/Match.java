@@ -1,10 +1,16 @@
 package com.sports.management.match.model;
 
+import jakarta.persistence.*;
+
 import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
+@Entity
+@Table(name = "matches")
 public class Match {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @NotNull(message = "Tournament ID is required")
     private Long tournamentId;

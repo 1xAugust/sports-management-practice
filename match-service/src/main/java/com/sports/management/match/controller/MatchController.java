@@ -14,4 +14,6 @@ public class MatchController {
     @GetMapping("/{id}") public Match getMatchById(@PathVariable Long id) { return service.getMatchById(id); }
     @PostMapping public ResponseEntity<Match> createMatch(@Valid @RequestBody Match match, @RequestParam(defaultValue="0") long delayMs) { return ResponseEntity.status(HttpStatus.CREATED).body(service.createMatch(match, delayMs)); }
     @PostMapping("/{id}/finish") public Match finishMatch(@PathVariable Long id) { return service.finishMatch(id); }
+    @PutMapping("/{id}") public Match updateMatch(@PathVariable Long id, @Valid @RequestBody Match match) { return service.updateMatch(id, match); }
+    @DeleteMapping("/{id}") public ResponseEntity<Void> deleteMatch(@PathVariable Long id) { service.deleteMatch(id); return ResponseEntity.noContent().build(); }
 }
