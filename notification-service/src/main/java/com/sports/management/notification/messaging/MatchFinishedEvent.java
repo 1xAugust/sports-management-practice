@@ -2,8 +2,11 @@ package com.sports.management.notification.messaging;
 
 
 
+@jakarta.persistence.Entity
+@jakarta.persistence.Table(name="notifications")
 public class MatchFinishedEvent {
     private String event;
+    @jakarta.persistence.Id
     private Long matchId;
     private Long tournamentId;
     private String participant1;

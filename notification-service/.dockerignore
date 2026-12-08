@@ -1,0 +1,5 @@
+target
+.git
+.env
+*.key
+.th5-local

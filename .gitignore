@@ -13,3 +13,8 @@ docs/Minh_chung/bang_kiem_thu_*.csv
 
 # TH5 local secrets and generated fixtures
 .th5-local/
+
+.env
+.env.*
+!.env.example
+.th5-local/
