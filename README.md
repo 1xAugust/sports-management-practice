@@ -97,7 +97,8 @@ Kết quả Postman thực tế ngày 08/12/2026: **13 request, 27/27 assertions
 
 ### 7. Kiểm thử tự động và báo cáo
 
-- Báo cáo nội dung TH3: [docs/bao-cao-th3.md](docs/bao-cao-th3.md).
+- Báo cáo TH3: [Word](docs/Bao_cao_TH3.docx) · [PDF](docs/Bao_cao_TH3.pdf) · [Markdown](docs/bao-cao-th3.md).
+- [6 ảnh minh chứng thực tế và bảng kết quả](docs/Minh_chung_TH3/README.md).
 - Kiểm thử tích hợp: `athlete-service/src/test/java/com/sports/management/athlete/AthleteApiIntegrationTest.java`.
 - Chạy kiểm thử: `cd athlete-service` rồi `mvn clean verify`.
 - GitHub Actions tự động build và kiểm thử trên nhánh `th3`. Run #1 ngày 08/12/2026 đã thành công: 1 test, 0 failures, 0 errors. [Xem kết quả workflow](https://github.com/1xAugust/sports-management-practice/actions/runs/47991638174).

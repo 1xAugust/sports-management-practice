@@ -29,15 +29,30 @@ Mã 400/404 là kết quả kỳ vọng của các ca kiểm thử âm. Bản gh
 - [Báo cáo TH3](../bao-cao-th3.md)
 - [Postman Collection](../../postman/TH3.postman_collection.json)
 
-## Ảnh chụp
+- [Báo cáo Word](../Bao_cao_TH3.docx) · [Báo cáo PDF](../Bao_cao_TH3.pdf)
 
-Sáu ảnh gốc đã được chọn, cắt bỏ khu vực không liên quan và đưa vào báo cáo Word. Tại thời điểm cập nhật, ảnh JPG chưa được tải lên repository; bảng trên ghi nhận kết quả thực tế.
+## 6 ảnh minh chứng thực tế
 
-| Tên tệp dự kiến | Nội dung |
-|---|---|
-| 01-build-success.jpg | Maven BUILD SUCCESS |
-| 02-athlete-startup.jpg | Athlete Service khởi động |
-| 03-swagger.jpg | Swagger UI |
-| 04-postman-crud-validation.jpg | Runner: CRUD và validation |
-| 05-postman-query.jpg | Runner: 404, phân trang, lọc, sắp xếp |
-| 06-postman-update-delete.jpg | Runner: tìm kiếm, PUT/PATCH/DELETE |
+### Hình 1. Maven BUILD SUCCESS
+
+![Maven BUILD SUCCESS](01-build-success.jpg)
+
+### Hình 2. Athlete Service khởi động
+
+![Athlete Service khởi động](02-athlete-startup.jpg)
+
+### Hình 3. Swagger UI
+
+![Swagger UI](03-swagger.jpg)
+
+### Hình 4. Runner: CRUD và validation
+
+![Runner: CRUD và validation](04-postman-crud-validation.jpg)
+
+### Hình 5. Runner: 404, phân trang, lọc, sắp xếp
+
+![Runner: 404, phân trang, lọc, sắp xếp](05-postman-query.jpg)
+
+### Hình 6. Runner: tìm kiếm, PUT/PATCH/DELETE
+
+![Runner: tìm kiếm, PUT/PATCH/DELETE](06-postman-update-delete.jpg)
