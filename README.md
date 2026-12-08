@@ -27,7 +27,14 @@ mvn spring-boot:run
 
 ## Kiểm thử
 
-Import postman/TH1.postman_collection.json vào Postman và chạy theo thứ tự; hoặc chạy python scripts/kiem_thu.py từ thư mục gốc khi dịch vụ đang hoạt động. Hồ sơ kiểm thử trước đó ghi nhận 11/11 ca khớp mã HTTP mong đợi. Báo cáo và ảnh chứa thông tin cá nhân được nộp riêng, không đăng công khai.
+Import postman/TH1.postman_collection.json vào Postman và chạy theo thứ tự; hoặc chạy python scripts/kiem_thu.py từ thư mục gốc khi dịch vụ đang hoạt động. Hồ sơ kiểm thử trước đó ghi nhận 11/11 ca khớp mã HTTP mong đợi. Kết quả thực nghiệm, báo cáo và ảnh minh chứng được lưu trong thư mục `docs`.
+
+## Hồ sơ nộp bài TH1
+
+- [Báo cáo Word](docs/Bao_cao_TH1.docx)
+- [Báo cáo PDF](docs/Bao_cao_TH1.pdf)
+- [12 ảnh minh chứng thực nghiệm và bảng kết quả](docs/Minh_chung_TH1/README.md)
+- [Tổng hợp 11 ca kiểm thử](docs/ket-qua-th1.md)
 
 ## Nguồn tham khảo
 
