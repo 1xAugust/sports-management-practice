@@ -1,0 +1,195 @@
+{
+  "normal": [
+    [
+      "01 Provider danh sach",
+      "GET",
+      8081,
+      "/api/tournaments",
+      null,
+      200
+    ],
+    [
+      "02 Provider chi tiet",
+      "GET",
+      8081,
+      "/api/tournaments/1",
+      null,
+      200
+    ],
+    [
+      "03 Tao tran dau",
+      "POST",
+      8082,
+      "/api/matches",
+      {
+        "tournamentId": 1,
+        "round": "Vong 1",
+        "matchTime": "2026-12-10T09:00:00",
+        "location": "Ha Noi",
+        "participant1": "Doi A",
+        "participant2": "Doi B"
+      },
+      201
+    ],
+    [
+      "04 Chi tiet tran",
+      "GET",
+      8082,
+      "/api/matches/{{matchId}}",
+      null,
+      200
+    ],
+    [
+      "05 Giai dau khong ton tai",
+      "POST",
+      8082,
+      "/api/matches",
+      {
+        "tournamentId": 999999,
+        "round": "Vong 1",
+        "matchTime": "2026-12-10T09:00:00",
+        "location": "Ha Noi",
+        "participant1": "Doi A",
+        "participant2": "Doi B"
+      },
+      404
+    ],
+    [
+      "06 Du lieu loi",
+      "POST",
+      8082,
+      "/api/matches",
+      {
+        "tournamentId": null,
+        "round": "Vong 1",
+        "matchTime": "2026-12-10T09:00:00",
+        "location": "Ha Noi",
+        "participant1": "Doi A",
+        "participant2": "Doi B"
+      },
+      400
+    ],
+    [
+      "07 Timeout Spring",
+      "POST",
+      8082,
+      "/api/matches?delayMs=6000",
+      {
+        "tournamentId": 1,
+        "round": "Vong 1",
+        "matchTime": "2026-12-10T09:00:00",
+        "location": "Ha Noi",
+        "participant1": "Doi A",
+        "participant2": "Doi B"
+      },
+      504
+    ],
+    [
+      "08 Express thong tin",
+      "GET",
+      8095,
+      "/api/info",
+      null,
+      200
+    ],
+    [
+      "09 Express goi Provider",
+      "GET",
+      8095,
+      "/api/tournament-summaries/1",
+      null,
+      200
+    ],
+    [
+      "10 Express 404",
+      "GET",
+      8095,
+      "/api/tournament-summaries/999999",
+      null,
+      404
+    ],
+    [
+      "11 Express timeout",
+      "GET",
+      8095,
+      "/api/tournament-summaries/1?delayMs=6000",
+      null,
+      504
+    ]
+  ],
+  "down": [
+    [
+      "12 Spring Provider tat",
+      "POST",
+      8082,
+      "/api/matches",
+      {
+        "tournamentId": 1,
+        "round": "Vong 1",
+        "matchTime": "2026-12-10T09:00:00",
+        "location": "Ha Noi",
+        "participant1": "Doi A",
+        "participant2": "Doi B"
+      },
+      503
+    ],
+    [
+      "13 Express Provider tat",
+      "GET",
+      8095,
+      "/api/tournament-summaries/1",
+      null,
+      503
+    ]
+  ],
+  "recovery": [
+    [
+      "14 Provider phuc hoi",
+      "POST",
+      8082,
+      "/api/matches",
+      {
+        "tournamentId": 1,
+        "round": "Vong 1",
+        "matchTime": "2026-12-10T09:00:00",
+        "location": "Ha Noi",
+        "participant1": "Doi A",
+        "participant2": "Doi B"
+      },
+      201
+    ]
+  ],
+  "messaging": [
+    [
+      "15 Tao tran dau messaging",
+      "POST",
+      8082,
+      "/api/matches",
+      {
+        "tournamentId": 1,
+        "round": "Vong 1",
+        "matchTime": "2026-12-10T09:00:00",
+        "location": "Ha Noi",
+        "participant1": "Doi A",
+        "participant2": "Doi B"
+      },
+      201
+    ],
+    [
+      "16 Phat su kien",
+      "POST",
+      8082,
+      "/api/matches/{{matchId}}/finish",
+      null,
+      200
+    ],
+    [
+      "17 Nhan su kien",
+      "GET",
+      8084,
+      "/api/notifications",
+      null,
+      200
+    ]
+  ]
+}
