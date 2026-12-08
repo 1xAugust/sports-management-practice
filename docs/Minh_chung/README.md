@@ -21,17 +21,38 @@ Nguồn: ảnh Postman Runner do sinh viên cung cấp và phụ lục ảnh c�
 
 ## Ảnh minh chứng
 
-Ảnh thực nghiệm đã được lưu trong phụ lục báo cáo Word. Các ảnh được tách ra thành tám tệp JPG để bổ sung vào thư mục này; tại thời điểm cập nhật README, các tệp ảnh chưa được đẩy lên GitHub.
+Tám ảnh chụp thực nghiệm đã được bổ sung trực tiếp vào thư mục này.
 
-| Tệp ảnh | Nội dung |
-|---|---|
-| 01-khoi-dong-tournament.jpg | Tournament Service khởi động cổng 8081 |
-| 02-khoi-dong-match.jpg | Match Service khởi động cổng 8082 |
-| 03-khoi-dong-express.jpg | Express Consumer cổng 8095 |
-| 04-normal-14-pass.jpg | Tổng hợp 14/14 assertions |
-| 05-normal-chi-tiet.jpg | Kiểm tra lỗi và giao tiếp REST |
-| 06-provider-stopped-3-pass.jpg | Hai consumer trả 503; retry/fallback |
-| 07-recovery-2-pass.jpg | Tạo trận thành công sau khi khởi động lại Provider |
-| 08-messaging-6-pass.jpg | Tạo trận, phát và nhận sự kiện thành công |
+### Hình 1. Tournament Service khởi động cổng 8081
+
+![Tournament Service khởi động cổng 8081](01-khoi-dong-tournament.jpg)
+
+### Hình 2. Match Service khởi động cổng 8082
+
+![Match Service khởi động cổng 8082](02-khoi-dong-match.jpg)
+
+### Hình 3. Express Consumer cổng 8095
+
+![Express Consumer cổng 8095](03-khoi-dong-express.jpg)
+
+### Hình 4. Normal – 14/14 assertions
+
+![Normal – 14/14 assertions](04-normal-14-pass.jpg)
+
+### Hình 5. Chi tiết kiểm thử lỗi và giao tiếp REST
+
+![Chi tiết kiểm thử lỗi và giao tiếp REST](05-normal-chi-tiet.jpg)
+
+### Hình 6. Provider stopped – 3/3 assertions
+
+![Provider stopped – 3/3 assertions](06-provider-stopped-3-pass.jpg)
+
+### Hình 7. Recovery – 2/2 assertions
+
+![Recovery – 2/2 assertions](07-recovery-2-pass.jpg)
+
+### Hình 8. Messaging – 6/6 assertions
+
+![Messaging – 6/6 assertions](08-messaging-6-pass.jpg)
 
 Không sử dụng ảnh minh họa thay cho kết quả thực nghiệm.
