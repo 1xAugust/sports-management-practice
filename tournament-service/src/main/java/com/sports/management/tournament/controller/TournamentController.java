@@ -13,8 +13,7 @@ import java.security.MessageDigest;
 @RequestMapping("/api/tournaments")
 public class TournamentController {
     private final TournamentService service;
-    private final String serviceKey;
-    public TournamentController(TournamentService service, @Value("${security.service-key}") String serviceKey) { this.service = service; this.serviceKey = serviceKey; if (serviceKey.length() < 32) throw new IllegalArgumentException("Service credential too short"); }
+    public TournamentController(TournamentService service) { this.service = service; }
     @GetMapping public List<Tournament> getAllTournaments() { return service.getAllTournaments(); }
     @GetMapping("/{id}") public Tournament getTournamentById(@PathVariable Long id) { return service.getTournamentById(id); }
     @PostMapping public ResponseEntity<Tournament> createTournament(@Valid @RequestBody Tournament t) { return ResponseEntity.status(HttpStatus.CREATED).body(service.createTournament(t)); }

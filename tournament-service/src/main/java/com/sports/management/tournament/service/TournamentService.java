@@ -13,7 +13,8 @@ import java.util.List;
 @Transactional
 public class TournamentService {
     private final TournamentRepository repository;
-    public TournamentService(TournamentRepository repository) { this.repository = repository; }
+    private final com.sports.management.tournament.repository.RegistrationRepository registrations;
+    public TournamentService(TournamentRepository repository, com.sports.management.tournament.repository.RegistrationRepository registrations) { this.repository = repository; this.registrations=registrations; }
 
     @Transactional(readOnly = true)
     public List<Tournament> getAllTournaments() { return repository.findAll(); }
@@ -47,6 +48,7 @@ public class TournamentService {
     }
 
     public void deleteTournament(Long id) {
+        if(registrations.existsByTournament_Id(id)) throw new ResponseStatusException(HttpStatus.CONFLICT,"Tournament has registrations");
         repository.delete(getTournamentById(id));
     }
 }

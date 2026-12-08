@@ -14,9 +14,10 @@ public class RegistrationService {
     private final TournamentService tournaments;
     public RegistrationService(RegistrationRepository repository,TournamentService tournaments){this.repository=repository;this.tournaments=tournaments;}
     public Registration create(Long tournamentId,String username){
-        if(!"OPEN".equals(tournaments.getTournamentById(tournamentId).getStatus()))
+        var tournament=tournaments.getTournamentById(tournamentId);
+        if(!"OPEN".equals(tournament.getStatus()))
             throw new ResponseStatusException(HttpStatus.CONFLICT,"Tournament not open");
-        return repository.save(new Registration(username,tournamentId));
+        return repository.save(new Registration(username,tournament));
     }
     private Registration find(Long id){return repository.findById(id).orElseThrow(()->new ResourceNotFoundException("Registration not found"));}
     private void requireOwner(Registration r,String username){
