@@ -13,12 +13,12 @@ import org.springframework.web.server.ResponseStatusException;
 @Component
 public class AthleteEligibilityClient {
     private final RestClient rest;
-    public AthleteEligibilityClient(@Value("${services.athlete.url}") String url,
+    public AthleteEligibilityClient(@org.springframework.beans.factory.annotation.Qualifier("providerRestClientBuilder") RestClient.Builder builder,@Value("${services.athlete.url}") String url,
             @Value("${services.athlete.timeout-ms}") long timeout){
         var factory=new JdkClientHttpRequestFactory(HttpClient.newBuilder()
                 .connectTimeout(Duration.ofMillis(timeout)).build());
         factory.setReadTimeout(Duration.ofMillis(timeout));
-        rest=RestClient.builder().baseUrl(url).requestFactory(factory).build();
+        rest=builder.clone().baseUrl(url).requestFactory(factory).build();
     }
     public record Eligibility(Long athleteId,String ownerUsername,Boolean eligible){}
     public void requireEligible(Long athleteId,String username,String jwt,long delayMs,boolean malformed){

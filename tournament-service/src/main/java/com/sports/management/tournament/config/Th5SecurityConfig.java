@@ -53,7 +53,9 @@ public class Th5SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .exceptionHandling(e -> e.authenticationEntryPoint(entry).accessDeniedHandler(denied))
             .authorizeHttpRequests(a -> a
+                .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/info").permitAll()
                 .requestMatchers("/v3/api-docs/**","/swagger-ui/**","/swagger-ui.html").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/v1/instance-info").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/tournaments", "/api/tournaments/{id}").permitAll()
                 .requestMatchers(HttpMethod.GET, "/internal/tournaments/{id}").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/tournaments").hasAnyRole("ADMIN","ORGANIZER")

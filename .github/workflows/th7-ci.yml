@@ -1,0 +1,56 @@
+name: TH7 Service Discovery CI
+on:
+  push:
+    branches: [th7]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integration-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [auth, athlete, tournament, match, notification, registry]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: th5_test
+          POSTGRES_USER: th5_test
+          POSTGRES_PASSWORD: th5_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U th5_test -d th5_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 15
+    env:
+      TH4_TEST_DB_URL: jdbc:postgresql://localhost:5432/th5_test
+      TH4_TEST_DB_USER: th5_test
+      TH4_TEST_DB_PASSWORD: th5_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Generate ephemeral local keys
+        run: |
+          java scripts/Th5Keys.java
+          echo "TH5_PRIVATE_KEY_PATH=$PWD/.th5-local/private.key" >> "$GITHUB_ENV"
+          echo "TH5_PUBLIC_KEY_PATH=$PWD/.th5-local/public.key" >> "$GITHUB_ENV"
+          echo "TH5_SERVICE_KEY=$(cat .th5-local/service.key)" >> "$GITHUB_ENV"
+          echo "TH5_DEMO_PASSWORD=$(cat .th5-local/demo-password.txt)" >> "$GITHUB_ENV"
+      - name: Build and test
+        run: |
+          module="${{ matrix.service }}-service"
+          if [ "${{ matrix.service }}" = registry ]; then module=service-registry; fi
+          mvn -B -ntp -f "$module/pom.xml" clean verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: th7-${{ matrix.service }}-surefire
+          path: ${{ matrix.service }}-service/target/surefire-reports/
