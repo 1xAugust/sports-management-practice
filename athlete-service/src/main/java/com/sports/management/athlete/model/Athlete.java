@@ -45,6 +45,13 @@ public class Athlete {
     private String avatarUrl;
     private String healthStatus = "QUALIFIED";
 
+    @Column(updatable = false)
+    @com.fasterxml.jackson.annotation.JsonProperty(access = com.fasterxml.jackson.annotation.JsonProperty.Access.READ_ONLY)
+    private String ownerUsername;
+
+    public String getOwnerUsername() { return ownerUsername; }
+    public void setOwnerUsername(String ownerUsername) { this.ownerUsername = ownerUsername; }
+
     public Athlete() {
     }
 

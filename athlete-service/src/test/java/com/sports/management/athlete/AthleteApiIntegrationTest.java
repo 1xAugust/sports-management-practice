@@ -18,6 +18,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -56,7 +58,7 @@ class AthleteApiIntegrationTest {
     @Test
     void shouldSupportAdvancedAthleteRestApiFlow() throws Exception {
         // 1. Đọc danh sách và kiểm tra metadata phân trang mặc định.
-        mockMvc.perform(get("/api/v1/athletes"))
+        mockMvc.perform(get("/api/v1/athletes").with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content.length()").value(5))
                 .andExpect(jsonPath("$.page").value(0))
@@ -64,7 +66,7 @@ class AthleteApiIntegrationTest {
                 .andExpect(jsonPath("$.totalElements").value(5));
 
         // 2. Tìm kiếm + lọc + sắp xếp + phân trang trên dữ liệu mẫu.
-        mockMvc.perform(get("/api/v1/athletes")
+        mockMvc.perform(get("/api/v1/athletes").with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
                         .param("name", "Nguyen")
                         .param("gender", "FEMALE")
                         .param("page", "0")
@@ -76,13 +78,13 @@ class AthleteApiIntegrationTest {
                 .andExpect(jsonPath("$.content[0].gender").value("FEMALE"));
 
         // 3. Kiểm tra các tham số truy vấn không hợp lệ đều trả HTTP 400.
-        mockMvc.perform(get("/api/v1/athletes").param("page", "-1"))
+        mockMvc.perform(get("/api/v1/athletes").with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))).param("page", "-1"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400));
-        mockMvc.perform(get("/api/v1/athletes").param("size", "101"))
+        mockMvc.perform(get("/api/v1/athletes").with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))).param("size", "101"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400));
-        mockMvc.perform(get("/api/v1/athletes").param("sort", "passwordHash,asc"))
+        mockMvc.perform(get("/api/v1/athletes").with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))).param("sort", "passwordHash,asc"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400));
 
@@ -96,7 +98,7 @@ class AthleteApiIntegrationTest {
                   "email": "not-an-email"
                 }
                 """;
-        mockMvc.perform(post("/api/v1/athletes")
+        mockMvc.perform(post("/api/v1/athletes").with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(invalidAthlete))
                 .andExpect(status().isBadRequest())
@@ -109,7 +111,7 @@ class AthleteApiIntegrationTest {
                 .andExpect(jsonPath("$.errors.email").exists());
 
         // 5. Kiểm tra lỗi 404 và cấu trúc phản hồi lỗi thống nhất.
-        mockMvc.perform(get("/api/v1/athletes/999999"))
+        mockMvc.perform(get("/api/v1/athletes/999999").with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
                 .andExpect(jsonPath("$.path").value("/api/v1/athletes/999999"));
@@ -127,7 +129,7 @@ class AthleteApiIntegrationTest {
                   "healthStatus": "QUALIFIED"
                 }
                 """;
-        MvcResult createResult = mockMvc.perform(post("/api/v1/athletes")
+        MvcResult createResult = mockMvc.perform(post("/api/v1/athletes").with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(validAthlete))
                 .andExpect(status().isCreated())
@@ -140,7 +142,7 @@ class AthleteApiIntegrationTest {
         String athleteId = idMatcher.group(1);
         assertTrue(repository.findById(Long.valueOf(athleteId)).isPresent(), "POST must persist in database");
 
-        mockMvc.perform(get("/api/v1/athletes/{id}", athleteId))
+        mockMvc.perform(get("/api/v1/athletes/{id}", athleteId).with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(Integer.parseInt(athleteId)));
 
@@ -157,14 +159,14 @@ class AthleteApiIntegrationTest {
                   "healthStatus": "QUALIFIED"
                 }
                 """;
-        mockMvc.perform(put("/api/v1/athletes/{id}", athleteId)
+        mockMvc.perform(put("/api/v1/athletes/{id}", athleteId).with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(replacement))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.fullName").value("Do Minh Khang Updated"));
 
         // 8. PATCH chỉ cập nhật các trường được gửi lên.
-        mockMvc.perform(patch("/api/v1/athletes/{id}", athleteId)
+        mockMvc.perform(patch("/api/v1/athletes/{id}", athleteId).with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -178,7 +180,7 @@ class AthleteApiIntegrationTest {
                 .andExpect(jsonPath("$.fullName").value("Do Minh Khang Updated"));
 
         // 9. PATCH không hợp lệ phải trả 400 và không làm thay đổi dữ liệu hiện tại.
-        mockMvc.perform(patch("/api/v1/athletes/{id}", athleteId)
+        mockMvc.perform(patch("/api/v1/athletes/{id}", athleteId).with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -188,11 +190,11 @@ class AthleteApiIntegrationTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400));
 
-        mockMvc.perform(get("/api/v1/athletes/{id}", athleteId))
+        mockMvc.perform(get("/api/v1/athletes/{id}", athleteId).with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.phone").value("0987654321"));
 
-        mockMvc.perform(patch("/api/v1/athletes/{id}", athleteId)
+        mockMvc.perform(patch("/api/v1/athletes/{id}", athleteId).with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN")))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -202,15 +204,15 @@ class AthleteApiIntegrationTest {
                 .andExpect(status().isBadRequest());
 
         // 10. DELETE trả 204; truy vấn lại tài nguyên đã xóa trả 404.
-        mockMvc.perform(delete("/api/v1/athletes/{id}", athleteId))
+        mockMvc.perform(delete("/api/v1/athletes/{id}", athleteId).with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andExpect(status().isNoContent());
 
-        mockMvc.perform(get("/api/v1/athletes/{id}", athleteId))
+        mockMvc.perform(get("/api/v1/athletes/{id}", athleteId).with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404));
 
         // 11. OpenAPI JSON được công bố để Swagger UI sử dụng.
-        mockMvc.perform(get("/v3/api-docs"))
+        mockMvc.perform(get("/v3/api-docs").with(jwt().jwt(j->j.subject("admin-test")).authorities(new SimpleGrantedAuthority("ROLE_ADMIN"))))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.info.title").value("Athlete Service API"));
     }

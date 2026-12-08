@@ -242,4 +242,17 @@ public class AthleteService {
     private String lower(String value) {
         return value == null ? "" : value.toLowerCase(Locale.ROOT);
     }
+    @Transactional(readOnly = true)
+    public Athlete getAthleteForCaller(Long id, String username, boolean user) {
+        Athlete athlete = getAthleteById(id);
+        if (athlete != null && user && !Objects.equals(username, athlete.getOwnerUsername()))
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not your athlete profile");
+        return athlete;
+    }
+
+    public Athlete createAthleteForCaller(Athlete athlete, String username, boolean user) {
+        athlete.setOwnerUsername(username);
+        if (user) athlete.setHealthStatus("PENDING_REVIEW");
+        return createAthlete(athlete);
+    }
 }

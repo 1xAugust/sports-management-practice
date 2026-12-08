@@ -7,6 +7,9 @@ import com.sports.management.exception.ResourceNotFoundException;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -58,8 +61,8 @@ public class AthleteController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Lấy thông tin vận động viên theo ID")
-    public ResponseEntity<Athlete> getAthleteById(@PathVariable Long id) {
-        Athlete athlete = athleteService.getAthleteById(id);
+    public ResponseEntity<Athlete> getAthleteById(@PathVariable Long id, Authentication authentication) {
+        Athlete athlete = athleteService.getAthleteForCaller(id, authentication.getName(), isUser(authentication));
         if (athlete == null) {
             throw new ResourceNotFoundException("Athlete not found with id: " + id);
         }
@@ -68,8 +71,8 @@ public class AthleteController {
 
     @PostMapping
     @Operation(summary = "Tạo vận động viên mới")
-    public ResponseEntity<Athlete> createAthlete(@Valid @RequestBody Athlete athlete) {
-        Athlete created = athleteService.createAthlete(athlete);
+    public ResponseEntity<Athlete> createAthlete(@Valid @RequestBody Athlete athlete, Authentication authentication) {
+        Athlete created = athleteService.createAthleteForCaller(athlete, authentication.getName(), isUser(authentication));
         return ResponseEntity.created(URI.create("/api/v1/athletes/" + created.getId())).body(created);
     }
 
@@ -102,5 +105,8 @@ public class AthleteController {
             throw new ResourceNotFoundException("Athlete not found with id: " + id);
         }
         return ResponseEntity.noContent().build();
+    }
+    private boolean isUser(Authentication authentication) {
+        return authentication.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_USER"));
     }
 }

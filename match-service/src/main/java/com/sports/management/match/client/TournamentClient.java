@@ -15,14 +15,17 @@ import java.util.Map;
 @Component
 public class TournamentClient {
     private final RestClient tournamentRestClient;
-    public TournamentClient(@Value("${services.tournament.url}") String url, @Value("${services.tournament.timeout-ms}") long timeout) {
+    private final String serviceKey;
+    public TournamentClient(@Value("${services.tournament.url}") String url, @Value("${services.tournament.timeout-ms}") long timeout, @Value("${security.service-key}") String serviceKey) {
+        this.serviceKey = serviceKey;
+        if (serviceKey.length() < 32) throw new IllegalArgumentException("Service credential too short");
         var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(Duration.ofMillis(timeout)).build());
         factory.setReadTimeout(Duration.ofMillis(timeout));
         tournamentRestClient = RestClient.builder().baseUrl(url).requestFactory(factory).build();
     }
     public Map<String,Object> getTournamentById(Long id, long delayMs) {
         try {
-            return tournamentRestClient.get().uri("/api/tournaments/{id}?delayMs={delay}", id, delayMs).retrieve()
+            return tournamentRestClient.get().uri("/internal/tournaments/{id}?delayMs={delay}", id, delayMs).header("X-Service-Key", serviceKey).retrieve()
                 .body(new ParameterizedTypeReference<Map<String,Object>>() {});
         } catch (HttpClientErrorException.NotFound ex) {
             throw new ResourceNotFoundException("Tournament not found with id: " + id);
