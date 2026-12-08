@@ -1,5 +1,0 @@
-group,requests,assertions,passed,failed,errors,start_time_local,duration_ms,avg_response_ms,source
-Normal,11,14,14,0,0,2026-12-08T10:12:38+07:00,15718,790,Postman screenshot transcription
-Provider stopped,2,3,3,0,0,2026-12-08T10:17:33+07:00,1038,273,Postman screenshot transcription
-Recovery,1,2,2,0,0,2026-12-08T10:20:12+07:00,985,576,Postman screenshot transcription
-Messaging,3,6,6,0,0,2026-12-08T10:56:17+07:00,3332,703,Postman screenshot transcription

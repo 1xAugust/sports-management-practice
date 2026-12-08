@@ -1,35 +1,12 @@
-# TH7 run (Windows PowerShell)
+# TH7 – Microservices và Service Registry (theo nhóm)
 
-Stop all previous Java processes and compose projects without -v. Clone branch th7 into TH7.
+Chạy tại root repository cá nhân, Windows PowerShell, Docker Desktop, Java 17+, Git.
 ```powershell
-java scripts/Th5Keys.java
-docker compose -p sports-th7 -f compose.th5.yml up -d
+git submodule update --init --recursive
+git submodule status
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\run-th7.ps1
 ```
-Run registry first in separate terminal: mvn -f service-registry/pom.xml spring-boot:run.
-Run auth, athlete, match, tournament each in separate terminal, first dot-source . .\scripts\th5-env.ps1 then mvn -f <name>-service/pom.xml spring-boot:run.
-Wait for first Tournament to initialize schema; in second tournament terminal:
-```powershell
-. .\scripts\th5-env.ps1
-$env:SERVER_PORT="8091"
-$env:EUREKA_INSTANCE_ID="tournament-service:8091"
-mvn -f tournament-service/pom.xml spring-boot:run
-```
-Notification optional for registry demo but included in complete TH8 deployment; to run locally start RabbitMQ with a local broker and then mvn -f notification-service/pom.xml spring-boot:run. Registry should show the started services. Dashboard http://localhost:8761.
-```powershell
-.\scripts\th7-setup.ps1
-$id=(Get-Content .th5-local/th7-context.json -Raw|ConvertFrom-Json).tournamentId
-.\scripts\th7-probe.ps1 -TournamentId $id -Count 20 -RequireBoth -Label baseline
-```
-Stop 8091 terminal using Ctrl+C, wait for dashboard update and client fetch; run:
-```powershell
-.\scripts\th7-probe.ps1 -TournamentId $id -Count 10 -ExpectedInstance "tournament-service:8081" -Label one-down
-```
-Stop 8081 too, wait for registry convergence:
-```powershell
-.\scripts\th7-probe.ps1 -TournamentId $id -Count 3 -ExpectedStatus 503 -Label all-down
-```
-Restart both and wait for registration:
-```powershell
-.\scripts\th7-probe.ps1 -TournamentId $id -Count 20 -RequireBoth -Label recovery
-```
-Capture screenshots of registry, instance info, setup result, baseline distribution, single instance, both down and 503, recovery and DB persistence. Import postman/TH7.postman_collection.json for additional API proof. Set demoPassword locally and tournamentId from context, never export populated secrets. TH6 collection still applies with registry and fault flags enabled only in the lab.
+Wrapper kiểm tra snapshot, tạo .env local, kiểm tra port, chạy RabbitMQ, build Maven 10 module và chạy source-code/test_th7_service_discovery.ps1 của nhóm. Không cần mở 11 terminal. Script dùng H2 khi không có Postgres tại 5432; TH8 dùng PostgreSQL 17. Mặc định dọn tiến trình do script tạo, không xóa volume. Nếu cần giữ tiến trình để chụp dashboard, thêm -KeepRunning, sau đó tự dừng các Java process của TH7 và RabbitMQ; lưu ý sau TC06 chỉ có một Tournament được khởi động lại theo script nhóm.
+
+Minh chứng: TC01 Eureka 9 service IDs, 10 registered instances (không tính registry); TC02 luồng Auth→Tournament→Athlete→Team→Match→Result→Ranking→Notification qua Gateway; TC03 20 GET qua Match, actual instance count; TC04 dừng 8081, 8091 tiếp tục; TC05 dừng cả hai, HTTP503; TC06 khôi phục 8081. Chụp Eureka http://localhost:8761 trong lúc chạy và terminal TC01–TC06. Log mới evidence/th7/th7-run.txt. Nếu lỗi thì không ghi PASS. Postman gốc group-system/postman/service-discovery-tests.json (xem thứ tự/điều kiện trong collection). Sơ đồ và thiết kế tham chiếu group-system/docs/thuc-hanh/architecture và service-registry.

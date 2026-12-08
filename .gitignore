@@ -1,15 +1,6 @@
-target/
-.vscode/
-.idea/
-*.iml
-node_modules/
-__pycache__/
 .env
 .env.*
 !.env.example
+logs/
+.local/
 *.log
-docs/Minh_chung/ket_qua_*.json
-docs/Minh_chung/bang_kiem_thu_*.csv
-
-# TH5 local secrets and generated fixtures
-.th5-local/
