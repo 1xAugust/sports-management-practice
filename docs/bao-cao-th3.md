@@ -16,7 +16,7 @@ Bài thực hành số 3 tập trung nâng cấp REST API của Athlete Service 
 - Chuẩn hóa phản hồi lỗi và mã trạng thái HTTP.
 - Tìm kiếm, lọc, sắp xếp và phân trang danh sách vận động viên.
 - Phân biệt thao tác cập nhật toàn bộ bằng PUT và cập nhật một phần bằng PATCH.
-- Quản lý phiên bản API bằng tiền tố \`/api/v1\`.
+- Quản lý phiên bản API bằng tiền tố `/api/v1`.
 - Công bố tài liệu API bằng OpenAPI/Swagger.
 - Kiểm thử các luồng chính và các trường hợp dữ liệu không hợp lệ.
 
@@ -36,7 +36,7 @@ Athlete Service tiếp tục quản lý các thuộc tính nghiệp vụ của v
 
 Trong phạm vi TH3, dữ liệu vận động viên được lưu trong danh sách ở bộ nhớ để tập trung vào thiết kế REST API. Luồng xử lý:
 
-\`\`\`text
+```text
 Postman / HTTP Client
         |
         | HTTP + JSON
@@ -54,22 +54,22 @@ PageResponse / Athlete
         | JSON Response + HTTP Status
         v
 Postman / HTTP Client
-\`\`\`
+```
 
 Controller tiếp nhận request và trả response; Service xử lý nghiệp vụ; Model mô tả dữ liệu; PageResponse đóng gói danh sách và thông tin phân trang. GlobalExceptionHandler chịu trách nhiệm chuyển các ngoại lệ thành phản hồi lỗi thống nhất.
 
 ## 4. Thiết kế REST API
 
-Các endpoint sử dụng tài nguyên số nhiều và phiên bản URI \`/api/v1\`.
+Các endpoint sử dụng tài nguyên số nhiều và phiên bản URI `/api/v1`.
 
 | HTTP Method | Endpoint | Chức năng | Kết quả thành công |
 |---|---|---|---:|
-| GET | \`/api/v1/athletes\` | Lấy danh sách, tìm kiếm, lọc, sắp xếp và phân trang | 200 |
-| GET | \`/api/v1/athletes/{id}\` | Lấy chi tiết vận động viên | 200 |
-| POST | \`/api/v1/athletes\` | Tạo vận động viên mới | 201 |
-| PUT | \`/api/v1/athletes/{id}\` | Thay thế toàn bộ thông tin | 200 |
-| PATCH | \`/api/v1/athletes/{id}\` | Cập nhật một phần thông tin | 200 |
-| DELETE | \`/api/v1/athletes/{id}\` | Xóa vận động viên | 204 |
+| GET | `/api/v1/athletes` | Lấy danh sách, tìm kiếm, lọc, sắp xếp và phân trang | 200 |
+| GET | `/api/v1/athletes/{id}` | Lấy chi tiết vận động viên | 200 |
+| POST | `/api/v1/athletes` | Tạo vận động viên mới | 201 |
+| PUT | `/api/v1/athletes/{id}` | Thay thế toàn bộ thông tin | 200 |
+| PATCH | `/api/v1/athletes/{id}` | Cập nhật một phần thông tin | 200 |
+| DELETE | `/api/v1/athletes/{id}` | Xóa vận động viên | 204 |
 
 ### 4.1. Tìm kiếm và lọc
 
@@ -77,42 +77,42 @@ API danh sách hỗ trợ các tham số:
 
 | Tham số | Ý nghĩa |
 |---|---|
-| \`name\` | Tìm theo họ tên |
-| \`keyword\` | Tìm theo họ tên, số điện thoại hoặc email |
-| \`gender\` | Lọc theo giới tính |
-| \`healthStatus\` | Lọc theo tình trạng sức khỏe |
+| `name` | Tìm theo họ tên |
+| `keyword` | Tìm theo họ tên, số điện thoại hoặc email |
+| `gender` | Lọc theo giới tính |
+| `healthStatus` | Lọc theo tình trạng sức khỏe |
 
 Các điều kiện có thể kết hợp trong cùng một request. Việc so sánh chuỗi tìm kiếm không phân biệt chữ hoa và chữ thường.
 
 Ví dụ:
 
-\`\`\`http
+```http
 GET /api/v1/athletes?name=Nguyen&gender=FEMALE
-\`\`\`
+```
 
 ### 4.2. Sắp xếp
 
-Tham số \`sort\` có dạng \`field,direction\`, trong đó direction nhận \`asc\` hoặc \`desc\`.
+Tham số `sort` có dạng `field,direction`, trong đó direction nhận `asc` hoặc `desc`.
 
-Các trường được cho phép gồm: \`id\`, \`fullName\`, \`dateOfBirth\`, \`gender\`, \`phone\`, \`nationality\`, \`healthStatus\`. Trường ngoài danh sách cho phép bị từ chối với HTTP 400. Cách làm này tránh việc client tùy ý truyền tên thuộc tính không được hỗ trợ.
+Các trường được cho phép gồm: `id`, `fullName`, `dateOfBirth`, `gender`, `phone`, `nationality`, `healthStatus`. Trường ngoài danh sách cho phép bị từ chối với HTTP 400. Cách làm này tránh việc client tùy ý truyền tên thuộc tính không được hỗ trợ.
 
 Ví dụ:
 
-\`\`\`http
+```http
 GET /api/v1/athletes?sort=fullName,asc
-\`\`\`
+```
 
 ### 4.3. Phân trang
 
-- \`page\`: chỉ số trang bắt đầu từ 0.
-- \`size\`: số phần tử mỗi trang, giới hạn từ 1 đến 100.
-- Response gồm \`content\`, \`page\`, \`size\`, \`totalElements\` và \`totalPages\`.
+- `page`: chỉ số trang bắt đầu từ 0.
+- `size`: số phần tử mỗi trang, giới hạn từ 1 đến 100.
+- Response gồm `content`, `page`, `size`, `totalElements` và `totalPages`.
 
 Ví dụ:
 
-\`\`\`http
+```http
 GET /api/v1/athletes?page=0&size=5&sort=fullName,asc
-\`\`\`
+```
 
 ## 5. Kiểm tra dữ liệu đầu vào (Validation)
 
@@ -120,13 +120,13 @@ Athlete Model sử dụng các annotation thuộc Jakarta Bean Validation:
 
 | Trường | Quy tắc |
 |---|---|
-| \`fullName\` | Bắt buộc, độ dài từ 3 đến 100 ký tự |
-| \`dateOfBirth\` | Bắt buộc, không được lớn hơn ngày hiện tại |
-| \`gender\` | Bắt buộc, chỉ nhận MALE, FEMALE hoặc OTHER |
-| \`phone\` | Bắt buộc, gồm đúng 10 chữ số |
-| \`email\` | Nếu có nhập thì phải đúng định dạng email |
+| `fullName` | Bắt buộc, độ dài từ 3 đến 100 ký tự |
+| `dateOfBirth` | Bắt buộc, không được lớn hơn ngày hiện tại |
+| `gender` | Bắt buộc, chỉ nhận MALE, FEMALE hoặc OTHER |
+| `phone` | Bắt buộc, gồm đúng 10 chữ số |
+| `email` | Nếu có nhập thì phải đúng định dạng email |
 
-Controller sử dụng \`@Valid\` trước khi chuyển dữ liệu vào tầng Service. Khi dữ liệu vi phạm ràng buộc, hệ thống trả HTTP 400 và liệt kê lỗi theo từng trường.
+Controller sử dụng `@Valid` trước khi chuyển dữ liệu vào tầng Service. Khi dữ liệu vi phạm ràng buộc, hệ thống trả HTTP 400 và liệt kê lỗi theo từng trường.
 
 ## 6. Xử lý ngoại lệ và mã trạng thái HTTP
 
@@ -143,7 +143,7 @@ GlobalExceptionHandler tập trung xử lý lỗi thay vì để mỗi endpoint 
 
 Cấu trúc phản hồi lỗi gồm các trường:
 
-\`\`\`json
+```json
 {
   "timestamp": "thời điểm phát sinh lỗi",
   "status": 400,
@@ -154,7 +154,7 @@ Cấu trúc phản hồi lỗi gồm các trường:
     "fullName": "Họ tên vận động viên không được để trống"
   }
 }
-\`\`\`
+```
 
 Ví dụ trên minh họa cấu trúc; nội dung và thời điểm cụ thể phụ thuộc request thực tế.
 
@@ -171,12 +171,12 @@ Với PATCH, hệ thống tạo bản sao dữ liệu hiện tại, áp dụng c
 
 ## 8. Quản lý phiên bản API
 
-Các endpoint được đặt dưới tiền tố \`/api/v1\`. Việc quản lý phiên bản trong URI giúp client nhận biết rõ phiên bản hợp đồng API đang sử dụng và tạo cơ sở để bổ sung phiên bản mới khi có thay đổi phá vỡ tương thích.
+Các endpoint được đặt dưới tiền tố `/api/v1`. Việc quản lý phiên bản trong URI giúp client nhận biết rõ phiên bản hợp đồng API đang sử dụng và tạo cơ sở để bổ sung phiên bản mới khi có thay đổi phá vỡ tương thích.
 
 Ví dụ:
 
-- Phiên bản hiện tại: \`/api/v1/athletes\`.
-- Nếu sau này thay đổi lớn về cấu trúc request/response, có thể thiết kế phiên bản mới \`/api/v2/athletes\` mà không cần đổi hợp đồng v1 ngay lập tức.
+- Phiên bản hiện tại: `/api/v1/athletes`.
+- Nếu sau này thay đổi lớn về cấu trúc request/response, có thể thiết kế phiên bản mới `/api/v2/athletes` mà không cần đổi hợp đồng v1 ngay lập tức.
 
 ## 9. Tài liệu hóa API bằng OpenAPI/Swagger
 
@@ -184,8 +184,8 @@ Dự án sử dụng Springdoc OpenAPI và cấu hình thông tin API trong Open
 
 Sau khi khởi động Athlete Service:
 
-- Swagger UI: \`http://localhost:8086/swagger-ui.html\`
-- OpenAPI JSON: \`http://localhost:8086/v3/api-docs\`
+- Swagger UI: `http://localhost:8086/swagger-ui.html`
+- OpenAPI JSON: `http://localhost:8086/v3/api-docs`
 
 Swagger UI hỗ trợ quan sát các endpoint, HTTP method, tham số và cấu trúc request/response. Có thể sử dụng giao diện này để thử request trực tiếp.
 
@@ -195,14 +195,14 @@ Swagger UI hỗ trợ quan sát các endpoint, HTTP method, tham số và cấu 
 
 Từ thư mục gốc repository:
 
-\`\`\`powershell
+```powershell
 cd athlete-service
 mvn clean verify
-\`\`\`
+```
 
 Bộ kiểm thử tích hợp được đặt tại:
 
-\`athlete-service/src/test/java/com/sports/management/athlete/AthleteApiIntegrationTest.java\`
+`athlete-service/src/test/java/com/sports/management/athlete/AthleteApiIntegrationTest.java`
 
 Các nhóm tình huống được kiểm tra:
 
@@ -216,19 +216,19 @@ Các nhóm tình huống được kiểm tra:
 8. Xóa tài nguyên và truy vấn lại sau khi xóa.
 9. Endpoint OpenAPI JSON.
 
-Repository có workflow GitHub Actions tại \`.github/workflows/th3-ci.yml\` để tự động chạy lệnh \`mvn clean verify\` khi có thay đổi trên nhánh th3. Trạng thái đạt/không đạt cần căn cứ vào kết quả chạy thực tế của workflow.
+Repository có workflow GitHub Actions tại `.github/workflows/th3-ci.yml` để tự động chạy lệnh `mvn clean verify` khi có thay đổi trên nhánh th3. Trạng thái đạt/không đạt cần căn cứ vào kết quả chạy thực tế của workflow.
 
 ### 10.2. Kiểm thử bằng Postman
 
 Import collection:
 
-\`postman/TH3.postman_collection.json\`
+`postman/TH3.postman_collection.json`
 
 Base URL mặc định:
 
-\`http://localhost:8086\`
+`http://localhost:8086`
 
-Collection gồm 13 request, bao gồm CRUD, validation, 404, tìm kiếm, lọc, sắp xếp, phân trang và kiểm tra PUT/PATCH. Sau khi chạy collection, cần lưu kết quả thực tế và ảnh minh chứng vào hồ sơ nộp bài.
+Collection gồm 13 request, bao gồm CRUD, validation, 404, tìm kiếm, lọc, sắp xếp, phân trang và kiểm tra PUT/PATCH. Kết quả thực nghiệm ngày 08/12/2026 lúc 19:28:26: **13 request, 27/27 assertions PASS, 0 failed, 0 errors, 0 skipped**; thời lượng 6.276 giây, phản hồi trung bình 42 ms. Maven clean verify BUILD SUCCESS (16.508 giây), Athlete Service khởi động cổng 8086 trong 2.193 giây và Swagger hiển thị 9 thao tác API. [Chi tiết kết quả thực tế và trạng thái ảnh minh chứng](Minh_chung_TH3/README.md).
 
 ## 11. Hướng dẫn chạy chương trình
 
@@ -236,17 +236,17 @@ Yêu cầu: JDK 17 trở lên và Maven.
 
 Mở terminal tại thư mục gốc repository:
 
-\`\`\`powershell
+```powershell
 cd athlete-service
 mvn clean package
 mvn spring-boot:run
-\`\`\`
+```
 
 Athlete Service lắng nghe tại cổng 8086. Có thể kiểm tra nhanh:
 
-\`\`\`http
+```http
 GET http://localhost:8086/api/v1/athletes
-\`\`\`
+```
 
 ## 12. Giới hạn phạm vi
 

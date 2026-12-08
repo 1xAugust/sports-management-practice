@@ -93,7 +93,7 @@ Import file postman/TH3.postman_collection.json. Collection gồm 13 request:
 12. DELETE vận động viên.
 13. Kiểm tra tài nguyên sau khi xóa.
 
-Sau khi khởi động service, chạy collection và lưu ảnh kết quả thực nghiệm vào hồ sơ báo cáo TH3.
+Kết quả Postman thực tế ngày 08/12/2026: **13 request, 27/27 assertions PASS, 0 failed, 0 errors**. Maven BUILD SUCCESS, Swagger hoạt động. [Minh chứng và bảng kết quả](docs/Minh_chung_TH3/README.md).
 
 ### 7. Kiểm thử tự động và báo cáo
 
