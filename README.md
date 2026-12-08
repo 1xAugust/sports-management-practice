@@ -272,3 +272,7 @@ REST là cơ chế giao tiếp, không phụ thuộc riêng Spring Boot. Cấu h
 ## TH7 – Eureka Service Registry and Load Balancing
 
 [Run guide](docs/TH7-RUN.md) · [Design](docs/architecture/microservices-design.md) · [Registry](docs/service-registry/registry-design.md) · [Tests](tests/service-discovery/failure-tests.md). Results pending local runtime evidence.
+
+## TH8 – Docker Compose deployment
+
+[Quick start](docs/TH8-RUN.md) · [Deployment design](docs/deployment/deployment-design.md) · [Operations](docs/operation/operation-guide.md) · [Failure analysis](docs/operation/failure-analysis.md) · [Tests](docs/test/deployment-test-cases.md). Source code and test suite prepared; live results must be verified. Run from repository root. Never commit `.env` or `.th5-local`.
