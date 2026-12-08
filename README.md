@@ -95,7 +95,14 @@ Import file postman/TH3.postman_collection.json. Collection gồm 13 request:
 
 Sau khi khởi động service, chạy collection và lưu ảnh kết quả thực nghiệm vào hồ sơ báo cáo TH3.
 
-### 7. Lưu ý
+### 7. Kiểm thử tự động và báo cáo
+
+- Báo cáo nội dung TH3: [docs/bao-cao-th3.md](docs/bao-cao-th3.md).
+- Kiểm thử tích hợp: `athlete-service/src/test/java/com/sports/management/athlete/AthleteApiIntegrationTest.java`.
+- Chạy kiểm thử: `cd athlete-service` rồi `mvn clean verify`.
+- GitHub Actions tự động build và kiểm thử trên nhánh `th3`; chỉ ghi nhận PASS khi workflow thực tế hoàn tất thành công.
+
+### 8. Lưu ý
 
 - Dữ liệu TH3 hiện được lưu trong bộ nhớ; khởi động lại service sẽ nạp lại 5 dữ liệu mẫu và xóa các thay đổi phát sinh trong phiên chạy trước.
 - Database, JWT, Eureka và API Gateway không được bổ sung vào phạm vi TH3 này để tránh trộn nội dung của các bài thực hành khác.
