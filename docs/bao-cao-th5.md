@@ -32,4 +32,4 @@ SQL: 6 tài khoản (5 active, 1 inactive), hash BCrypt 60 ký tự, prefix $2a$
 
 Giới hạn: demo localhost, chưa có OAuth2/OIDC đầy đủ, TLS/mTLS, refresh/revoke JWT, rate limit, rotation, kiểm thử tải, chống đăng ký trùng hoặc kiểm tra cửa sổ đăng ký. Chưa kiểm thử ca thành công riêng của trọng tài được phân công kết thúc trận. Không coi bộ test PASS là bảo đảm an toàn tuyệt đối.
 
-Bản Word/PDF và 26 ảnh minh chứng được đóng gói riêng để sinh viên tải và push lên nhánh th5. Không đưa mật khẩu, khóa hoặc token vào Git.
+[Word](Bao_cao_TH5.docx), [PDF](Bao_cao_TH5.pdf) và [26 ảnh minh chứng](Minh_chung_TH5/README.md) đã được lưu trên nhánh th5. Không đưa mật khẩu, khóa hoặc token vào Git.
