@@ -1,8 +1,8 @@
-# Sports Management Practice – TH1 đến TH3
+# Sports Management Practice – TH1 đến TH4
 
 Học phần **Phát triển phần mềm hướng dịch vụ** – Đề tài **Hệ thống quản lý thi đấu thể thao (Sports Management System)**.
 
-Nhánh `main` tích hợp TH1, TH2 và TH3 đã kiểm thử. Các nhánh thực hành riêng được giữ nguyên để tra cứu từng bài:
+Các nhánh TH1–TH3 lưu phiên bản đã kiểm thử; nhánh `th4` bổ sung PostgreSQL và tài liệu thực nghiệm. Các nhánh thực hành riêng được giữ nguyên để tra cứu từng bài:
 
 | Nhánh | Bài thực hành | Nội dung |
 |---|---|---|
@@ -10,13 +10,15 @@ Nhánh `main` tích hợp TH1, TH2 và TH3 đã kiểm thử. Các nhánh thực
 | [th2](https://github.com/1xAugust/sports-management-practice/tree/th2) | TH2 | Giao tiếp REST giữa các dịch vụ, Express Consumer, xử lý lỗi và RabbitMQ |
 | [th3](https://github.com/1xAugust/sports-management-practice/tree/th3) | TH3 | RESTful API nâng cao cho Athlete Service: validation, error handling, search, filter, sort, pagination, PUT/PATCH và OpenAPI |
 
+| [th4](https://github.com/1xAugust/sports-management-practice/tree/th4) | TH4 | PostgreSQL riêng từng service, JPA, CRUD, transaction, REST integration |
+
 Nguồn tham khảo nghiệp vụ và cấu trúc: [Sports Management System của Nhóm 12](https://github.com/vunghia54/sports-management-system). Các bài thực hành được điều chỉnh theo phạm vi của đề bài, trên cùng đề tài quản lý thi đấu thể thao.
 
 ---
 
-## Hồ sơ nộp bài – TH1 đến TH3
+## Hồ sơ nộp bài – TH1 đến TH4
 
-Mỗi bài có báo cáo Word, PDF, kết quả kiểm thử và ảnh minh chứng thực nghiệm. Các phiên bản mã nguồn theo từng buổi được giữ trên nhánh riêng; nhánh main tích hợp mã nguồn đến TH3.
+Mỗi bài có báo cáo Word, PDF, kết quả kiểm thử và ảnh minh chứng thực nghiệm. Các phiên bản mã nguồn theo từng buổi được giữ trên nhánh riêng; nhánh th4 tiếp nối TH3 với PostgreSQL.
 
 | Bài thực hành | Kết quả thực nghiệm | Báo cáo Word | Báo cáo PDF | Minh chứng |
 |---|---|---|---|---|
@@ -24,7 +26,17 @@ Mỗi bài có báo cáo Word, PDF, kết quả kiểm thử và ảnh minh ch�
 | TH2 | 25/25 assertions PASS (17 request) | [Word](docs/Bao_cao_TH2.docx) | [PDF](docs/Bao_cao_TH2.pdf) | [8 ảnh và bảng kết quả](docs/Minh_chung/README.md) |
 | TH3 | 27/27 assertions PASS (13 request) | [Word](docs/Bao_cao_TH3.docx) | [PDF](docs/Bao_cao_TH3.pdf) | [6 ảnh và bảng kết quả](docs/Minh_chung_TH3/README.md) |
 
-Các báo cáo và ảnh được lưu trực tiếp trong repository. Để chạy đúng bộ kiểm thử của từng bài, checkout nhánh tương ứng; Athlete API trên main hiện sử dụng hợp đồng TH3.
+| TH4 | 27 assertions PASS, 1 request lỗi gửi; curl kiểm tra lại HTTP 200; 3/3 transaction tests và 3/3 CI jobs PASS | Bản tải riêng | Bản tải riêng | [Báo cáo Markdown](docs/bao-cao-th4.md) |
+
+Các báo cáo và ảnh TH1–TH3 được lưu trực tiếp trong repository. Để chạy đúng bộ kiểm thử của từng bài, checkout nhánh tương ứng; Trên th4, API kế thừa hợp đồng TH3 nhưng dùng database; các hướng dẫn RAM bên dưới chỉ áp dụng khi checkout nhánh th1/th2/th3.
+
+## TH4 – Quản lý dữ liệu và kết nối dịch vụ
+
+- [Báo cáo thực nghiệm](docs/bao-cao-th4.md) · [Thiết kế dữ liệu và dịch vụ](docs/data-and-service-design.md) · [Hướng dẫn chạy](docs/TH4-RUN.md).
+- PostgreSQL 16: `docker compose -f compose.th4.yml up -d`. Athlete 8086/DB 5433, Tournament 8081/DB 5434, Match 8082/DB 5435. Database mới rỗng, tạo dữ liệu qua API.
+- Chạy ba service bằng `mvn -f <service>-service/pom.xml spring-boot:run` tại thư mục gốc, mỗi service một terminal.
+- Import `postman/TH4.postman_collection.json`; chạy A–E theo điều kiện stop/restart provider, không chạy cả collection cùng lúc. Nhóm D có 1 lỗi gửi request khi restart; curl sau đó xác nhận HTTP 200. Không tính lỗi gửi request là assertion fail.
+- [CI run #1](https://github.com/1xAugust/sports-management-practice/actions/runs/48075858214) thành công 3/3 job; 3/3 test MatchPersistenceIntegrationTest PASS tại máy thực nghiệm.
 
 ## TH3 – Thiết kế và xây dựng RESTful API nâng cao
 
