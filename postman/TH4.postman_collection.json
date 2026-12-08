@@ -199,7 +199,7 @@
             "url": "http://localhost:8082/api/matches",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"tournamentId\": \"{{tournamentId}}\",\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
+              "raw": "{\n  \"tournamentId\": {{tournamentId}},\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -253,7 +253,7 @@
             "url": "http://localhost:8082/api/matches",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"tournamentId\": 9223372036854770000,\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
+              "raw": "{\n  \"tournamentId\": 999999999,\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -286,7 +286,7 @@
             "url": "http://localhost:8082/api/matches",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"tournamentId\": \"{{tournamentId}}\",\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2027-01-01T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
+              "raw": "{\n  \"tournamentId\": {{tournamentId}},\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2027-01-01T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -319,7 +319,7 @@
             "url": "http://localhost:8082/api/matches?delayMs=6000",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"tournamentId\": \"{{tournamentId}}\",\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
+              "raw": "{\n  \"tournamentId\": {{tournamentId}},\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -357,7 +357,7 @@
             "url": "http://localhost:8082/api/matches",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"tournamentId\": \"{{tournamentId}}\",\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
+              "raw": "{\n  \"tournamentId\": {{tournamentId}},\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -414,7 +414,7 @@
             "url": "http://localhost:8082/api/matches",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"tournamentId\": \"{{tournamentId}}\",\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
+              "raw": "{\n  \"tournamentId\": {{tournamentId}},\n  \"round\": \"Round 1\",\n  \"matchTime\": \"2026-12-10T09:00:00\",\n  \"location\": \"Ha Noi\",\n  \"participant1\": \"Team A\",\n  \"participant2\": \"Team B\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
