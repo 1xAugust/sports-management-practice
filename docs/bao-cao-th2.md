@@ -128,7 +128,7 @@ Postman ghi nhận thời gian phản hồi trung bình theo từng lần chạy
 
 ### 4.3. Minh chứng
 
-Bản báo cáo Word đính kèm chứa ảnh chụp màn hình thực tế về:
+[Báo cáo Word](Bao_cao_TH2.docx) và [PDF](Bao_cao_TH2.pdf) chứa ảnh chụp màn hình thực tế về:
 
 - Khởi động Tournament Service, Match Service và Express Consumer.
 - Kết quả nhóm Normal 14/14.

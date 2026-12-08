@@ -70,7 +70,7 @@ Import `postman/TH2.postman_collection.json`. Chạy từng thư mục theo đú
 - Khởi động lại Tournament: `python scripts/kiem_thu_th2.py recovery` (1 ca).
 - Khi broker, Match (profile messaging) và Notification đều sẵn sàng: `python scripts/kiem_thu_th2.py messaging` (3 ca).
 
-Tham số delayMs=6000 khiến Provider chậm; Consumer cấu hình timeout 3000 ms và trả 504. Express thử tối đa ba lần khi mất kết nối hoặc nhận 502/503, sau đó trả fallback 503. Kết quả kiểm thử Postman thực tế ngày 08/12/2026: Normal 14/14, Provider stopped 3/3, Recovery 2/2, Messaging 6/6 — tổng cộng 25/25 assertions PASS, 0 FAIL. Chi tiết từng request được ghi tại [docs/bao-cao-th2.md](docs/bao-cao-th2.md); ảnh minh chứng được chèn trong báo cáo Word.
+Tham số delayMs=6000 khiến Provider chậm; Consumer cấu hình timeout 3000 ms và trả 504. Express thử tối đa ba lần khi mất kết nối hoặc nhận 502/503, sau đó trả fallback 503. Kết quả kiểm thử Postman thực tế ngày 08/12/2026: Normal 14/14, Provider stopped 3/3, Recovery 2/2, Messaging 6/6 — tổng cộng 25/25 assertions PASS, 0 FAIL. Chi tiết từng request được ghi tại [docs/bao-cao-th2.md](docs/bao-cao-th2.md); [8 ảnh minh chứng thực tế](docs/Minh_chung/README.md) được lưu trong repository.
 
 ## 6. Giao tiếp bất đồng bộ
 
@@ -104,6 +104,13 @@ Trong Postman chạy 15 → 16 → 17 (đợi message được nhận trước c
 | Độ phức tạp | Phân lớp, DI | Nhẹ, middleware |
 
 REST là cơ chế giao tiếp, không phụ thuộc riêng Spring Boot. Cấu hình URL qua services.tournament.url và TOURNAMENT_PROVIDER_URL giúp thay đổi địa chỉ mà không sửa mã nguồn; retry và fallback giảm tác động của lỗi tạm thời. Chi tiết phân tích và câu hỏi cuối buổi: [docs/bao-cao-th2.md](docs/bao-cao-th2.md).
+
+## Hồ sơ nộp bài TH2
+
+- [Báo cáo Word](docs/Bao_cao_TH2.docx)
+- [Báo cáo PDF](docs/Bao_cao_TH2.pdf)
+- [Báo cáo Markdown](docs/bao-cao-th2.md)
+- [8 ảnh minh chứng và kết quả Postman](docs/Minh_chung/README.md)
 
 ## Nguồn tham khảo
 
