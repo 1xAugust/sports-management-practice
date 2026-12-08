@@ -268,3 +268,7 @@ Trong Postman chạy 15 → 16 → 17 (đợi message được nhận trước c
 | Độ phức tạp | Phân lớp, DI | Nhẹ, middleware |
 
 REST là cơ chế giao tiếp, không phụ thuộc riêng Spring Boot. Cấu hình URL qua services.tournament.url và TOURNAMENT_PROVIDER_URL giúp thay đổi địa chỉ mà không sửa mã nguồn; retry và fallback giảm tác động của lỗi tạm thời. Chi tiết phân tích và câu hỏi cuối buổi: [docs/bao-cao-th2.md](docs/bao-cao-th2.md).
+
+## TH7 – Eureka Service Registry and Load Balancing
+
+[Run guide](docs/TH7-RUN.md) · [Design](docs/architecture/microservices-design.md) · [Registry](docs/service-registry/registry-design.md) · [Tests](tests/service-discovery/failure-tests.md). Results pending local runtime evidence.
