@@ -1,4 +1,4 @@
-# Sports Management Practice – TH1 đến TH5
+# Sports Management Practice – TH1 đến TH6
 
 Học phần **Phát triển phần mềm hướng dịch vụ** – Đề tài **Hệ thống quản lý thi đấu thể thao (Sports Management System)**.
 
@@ -13,6 +13,8 @@ Các nhánh TH1–TH3 lưu phiên bản đã kiểm thử; nhánh `th4` bổ sun
 | [th4](https://github.com/1xAugust/sports-management-practice/tree/th4) | TH4 | PostgreSQL riêng từng service, JPA, CRUD, transaction, REST integration |
 
 | [th5](https://github.com/1xAugust/sports-management-practice/tree/th5) | TH5 | Auth, BCrypt, JWT RS256, RBAC, ownership và service credential |
+
+| [th6](https://github.com/1xAugust/sports-management-practice/tree/th6) | TH6 | Tích hợp đăng ký thi đấu, eligibility, idempotency |
 
 Nguồn tham khảo nghiệp vụ và cấu trúc: [Sports Management System của Nhóm 12](https://github.com/vunghia54/sports-management-system). Các bài thực hành được điều chỉnh theo phạm vi của đề bài, trên cùng đề tài quản lý thi đấu thể thao.
 
@@ -31,6 +33,11 @@ Mỗi bài có báo cáo Word, PDF, kết quả kiểm thử và ảnh minh ch�
 | TH4 | 27 assertions PASS, 1 request lỗi gửi; curl kiểm tra lại HTTP 200; 3/3 transaction tests và 3/3 CI jobs PASS | [Word](docs/Bao_cao_TH4.docx) | [PDF](docs/Bao_cao_TH4.pdf) | [35 ảnh minh chứng](docs/Minh_chung_TH4/README.md) |
 
 Các báo cáo và ảnh TH1–TH4 được lưu trực tiếp trong repository. Để chạy đúng bộ kiểm thử của từng bài, checkout nhánh tương ứng; Trên th4, API kế thừa hợp đồng TH3 nhưng dùng database; các hướng dẫn RAM bên dưới chỉ áp dụng khi checkout nhánh th1/th2/th3.
+
+## TH6 – Tích hợp và tiêu thụ dịch vụ
+
+- [Hướng dẫn chạy](docs/TH6-RUN.md) · [Thiết kế](integration/integration-design.md) · [API contract](integration/api-contract.md) · [Sequence](integration/sequence-diagram/integration-flow.md) · [Postman](integration/postman/integration-tests.json) · [Test results](integration/test-results.md).
+- Tournament gọi Athlete eligibility qua REST + JWT; kiểm tra điều kiện, cửa sổ đăng ký, chống lặp, xử lý timeout/unavailable/invalid DTO. Chưa có kết quả thực nghiệm Postman. API POST registration thay đổi hợp đồng; TH5 collection chỉ chạy trên th5.
 
 ## TH5 – Dịch vụ xác thực và bảo mật
 

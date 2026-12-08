@@ -1,0 +1,9 @@
+# TH6 – Thiết kế tích hợp đăng ký thi đấu
+
+Nguồn: TH6.pdf của giảng viên, mục I, VII, VIII. Áp dụng mô hình 6.3 vào Sports Management System. Không xây lại trung tâm đào tạo. Consumer chính là Tournament Service (RegistrationService); Provider là Athlete Service (EligibilityController); Auth Service cấp JWT kế thừa TH5. Match Service vẫn tiêu thụ Tournament API như TH4/TH5, không phải bước bắt buộc trong nghiệp vụ đăng ký TH6.
+
+Luồng: USER đăng nhập → tạo hồ sơ → ORGANIZER duyệt sức khỏe → tạo giải OPEN → USER đăng ký → Tournament kiểm tra cửa sổ đăng ký theo múi giờ Việt Nam, gọi Athlete qua RestClient chuyển JWT → Provider kiểm tra owner, trả DTO tối thiểu athleteId/ownerUsername/eligible → Consumer kiểm tra DTO và điều kiện → INSERT registration PENDING → ORGANIZER xác nhận. Không truy cập DB Athlete từ Tournament.
+
+Idempotency-Key bắt buộc, ràng buộc unique (owner_username,request_key); cùng key/payload trả 200 cùng ID, payload khác 409. Unique (athlete_id,tournament_id) tránh đăng ký lặp kể cả khác key; hủy không cho đăng ký lại trong phạm vi lab. Race đồng thời có thể trả 409, không tạo thêm row. Lỗi Provider không ghi đăng ký; chỉ local transaction, Provider chỉ đọc nên không cần compensation. Không tuyên bố distributed transaction. Thông tin hồ sơ được kiểm tra tại thời điểm đăng ký, không có bảo đảm xuyên service khi hồ sơ thay đổi sau đó. Chưa có sĩ số, payment, notification, retry tự động/circuit breaker; các mục mở rộng không bắt buộc. Không có Eureka/Gateway ở TH6.
+
+API cũ POST /api/v1/registrations được nâng cấp, bắt buộc athleteId và Idempotency-Key để không có đường vòng bỏ qua kiểm tra. Bản ghi TH5 cũ có thể thiếu athlete_id/request_key; khuyến nghị dùng DB TH6 riêng. Mã nguồn TH5 vẫn nguyên trên nhánh th5. JWT user chỉ chuyển đến URL Provider cố định cấu hình, không lấy URL từ input; Provider xác minh JWT và quyền sở hữu. Fault injection chỉ bật bằng TH6_LAB_FAULTS=true trong lab.
