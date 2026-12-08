@@ -14,6 +14,18 @@ Nguồn tham khảo nghiệp vụ và cấu trúc: [Sports Management System c�
 
 ---
 
+## Hồ sơ nộp bài – TH1 đến TH3
+
+Mỗi bài có báo cáo Word, PDF, kết quả kiểm thử và ảnh minh chứng thực nghiệm. Các phiên bản mã nguồn theo từng buổi được giữ trên nhánh riêng; nhánh main tích hợp mã nguồn đến TH3.
+
+| Bài thực hành | Kết quả thực nghiệm | Báo cáo Word | Báo cáo PDF | Minh chứng |
+|---|---|---|---|---|
+| TH1 | 11/11 ca khớp mã HTTP | [Word](docs/Bao_cao_TH1.docx) | [PDF](docs/Bao_cao_TH1.pdf) | [12 ảnh và bảng kết quả](docs/Minh_chung_TH1/README.md) |
+| TH2 | 25/25 assertions PASS (17 request) | [Word](docs/Bao_cao_TH2.docx) | [PDF](docs/Bao_cao_TH2.pdf) | [8 ảnh và bảng kết quả](docs/Minh_chung/README.md) |
+| TH3 | 27/27 assertions PASS (13 request) | [Word](docs/Bao_cao_TH3.docx) | [PDF](docs/Bao_cao_TH3.pdf) | [6 ảnh và bảng kết quả](docs/Minh_chung_TH3/README.md) |
+
+Các báo cáo và ảnh được lưu trực tiếp trong repository. Để chạy đúng bộ kiểm thử của từng bài, checkout nhánh tương ứng; Athlete API trên main hiện sử dụng hợp đồng TH3.
+
 ## TH3 – Thiết kế và xây dựng RESTful API nâng cao
 
 ### 1. Phạm vi triển khai
@@ -97,7 +109,7 @@ Kết quả Postman thực tế ngày 08/12/2026: **13 request, 27/27 assertions
 
 ### 7. Kiểm thử tự động và báo cáo
 
-- Báo cáo nội dung TH3: [docs/bao-cao-th3.md](docs/bao-cao-th3.md).
+- Báo cáo TH3: [Word](docs/Bao_cao_TH3.docx) · [PDF](docs/Bao_cao_TH3.pdf) · [Markdown](docs/bao-cao-th3.md).
 - Kiểm thử tích hợp: `athlete-service/src/test/java/com/sports/management/athlete/AthleteApiIntegrationTest.java`.
 - Chạy kiểm thử: `cd athlete-service` rồi `mvn clean verify`.
 - GitHub Actions tự động build và kiểm thử trên nhánh `th3`. Run #1 ngày 08/12/2026 đã thành công: 1 test, 0 failures, 0 errors. [Xem kết quả workflow](https://github.com/1xAugust/sports-management-practice/actions/runs/47991638174).

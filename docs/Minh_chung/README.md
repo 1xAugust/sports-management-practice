@@ -19,6 +19,8 @@ Nguồn: ảnh Postman Runner do sinh viên cung cấp và phụ lục ảnh c�
 - [Bảng kết quả CSV](ket-qua-postman.csv)
 - [Báo cáo TH2 và chi tiết 17 request](../bao-cao-th2.md)
 
+- [Báo cáo Word](../Bao_cao_TH2.docx) · [Báo cáo PDF](../Bao_cao_TH2.pdf)
+
 ## Ảnh minh chứng
 
 Tám ảnh chụp thực nghiệm đã được bổ sung trực tiếp vào thư mục này.

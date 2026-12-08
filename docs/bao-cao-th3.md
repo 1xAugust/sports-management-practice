@@ -228,7 +228,7 @@ Base URL mặc định:
 
 `http://localhost:8086`
 
-Collection gồm 13 request, bao gồm CRUD, validation, 404, tìm kiếm, lọc, sắp xếp, phân trang và kiểm tra PUT/PATCH. Kết quả thực nghiệm ngày 08/12/2026 lúc 19:28:26: **13 request, 27/27 assertions PASS, 0 failed, 0 errors, 0 skipped**; thời lượng 6.276 giây, phản hồi trung bình 42 ms. Maven clean verify BUILD SUCCESS (16.508 giây), Athlete Service khởi động cổng 8086 trong 2.193 giây và Swagger hiển thị 9 thao tác API. [Chi tiết kết quả thực tế và trạng thái ảnh minh chứng](Minh_chung_TH3/README.md).
+Collection gồm 13 request, bao gồm CRUD, validation, 404, tìm kiếm, lọc, sắp xếp, phân trang và kiểm tra PUT/PATCH. Kết quả thực nghiệm ngày 08/12/2026 lúc 19:28:26: **13 request, 27/27 assertions PASS, 0 failed, 0 errors, 0 skipped**; thời lượng 6.276 giây, phản hồi trung bình 42 ms. Maven clean verify BUILD SUCCESS (16.508 giây), Athlete Service khởi động cổng 8086 trong 2.193 giây và Swagger hiển thị 9 thao tác API. [Chi tiết kết quả thực tế và 6 ảnh minh chứng](Minh_chung_TH3/README.md). Bản báo cáo đầy đủ: [Word](Bao_cao_TH3.docx) · [PDF](Bao_cao_TH3.pdf).
 
 ## 11. Hướng dẫn chạy chương trình
 

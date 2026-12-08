@@ -16,4 +16,4 @@ Bảng tổng hợp từ hồ sơ thực nghiệm đã có (không phải lượ
 | 10 GET sau khi xóa | 404 | 404 |
 | 11 DELETE không tồn tại | 404 | 404 |
 
-11/11 ca phù hợp mã HTTP mong đợi. Ca 08 và 09 được chạy lại để kiểm tra đúng tiền điều kiện. Báo cáo và ảnh gốc nộp riêng.
+11/11 ca phù hợp mã HTTP mong đợi. Ca 08 và 09 được chạy lại để kiểm tra đúng tiền điều kiện. [Báo cáo Word](Bao_cao_TH1.docx) · [PDF](Bao_cao_TH1.pdf) · [Ảnh minh chứng](Minh_chung_TH1/README.md).
