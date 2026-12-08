@@ -36,7 +36,7 @@ Các báo cáo và ảnh TH1–TH4 được lưu trực tiếp trong repository.
 
 - [Hướng dẫn TH5](docs/TH5-RUN.md) · [Yêu cầu](security-design/security-requirements.md) · [Ma trận quyền](security-design/role-permission-matrix.md) · [Thiết kế API](security-design/api-security-design.md) · [Postman](security-design/postman-collection.json) · [Bảng test](security-design/test-results.md).
 - Auth 8083/auth_db 5437, Athlete 8086, Tournament 8081, Match 8082. JWT RS256 15 phút; khóa local, không commit.
-- Chưa có kết quả Postman thực nghiệm TH5. Hướng dẫn TH4 bên dưới chỉ chạy trên branch th4.
+- Thực nghiệm TH5 ngày 08/12/2026: **68/68 assertions PASS (47 requests), 0 failures/errors**, 4/4 PostgreSQL container Healthy, [CI 4/4 jobs PASS](https://github.com/1xAugust/sports-management-practice/actions/runs/48088868185). Xem [báo cáo thực nghiệm](docs/bao-cao-th5.md) và [bảng kết quả](security-design/test-results.md). Hướng dẫn TH4 bên dưới chỉ chạy trên branch th4.
 
 ## TH4 – Quản lý dữ liệu và kết nối dịch vụ
 
