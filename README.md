@@ -70,7 +70,7 @@ Import `postman/TH2.postman_collection.json`. Chạy từng thư mục theo đú
 - Khởi động lại Tournament: `python scripts/kiem_thu_th2.py recovery` (1 ca).
 - Khi broker, Match (profile messaging) và Notification đều sẵn sàng: `python scripts/kiem_thu_th2.py messaging` (3 ca).
 
-Tham số delayMs=6000 khiến Provider chậm; Consumer cấu hình timeout 3000 ms và dự kiến trả 504. Express thử tối đa ba lần khi mất kết nối, sau đó trả fallback 503. Kết quả JSON/CSV được ghi tại docs/Minh_chung/. Chưa có kết quả chạy thực tế của phiên bản TH2 này; bảng test là kết quả kỳ vọng.
+Tham số delayMs=6000 khiến Provider chậm; Consumer cấu hình timeout 3000 ms và trả 504. Express thử tối đa ba lần khi mất kết nối hoặc nhận 502/503, sau đó trả fallback 503. Kết quả kiểm thử Postman thực tế ngày 08/12/2026: Normal 14/14, Provider stopped 3/3, Recovery 2/2, Messaging 6/6 — tổng cộng 25/25 assertions PASS, 0 FAIL. Chi tiết từng request được ghi tại [docs/bao-cao-th2.md](docs/bao-cao-th2.md); ảnh minh chứng được chèn trong báo cáo Word.
 
 ## 6. Giao tiếp bất đồng bộ
 
@@ -108,6 +108,6 @@ REST là cơ chế giao tiếp, không phụ thuộc riêng Spring Boot. Cấu h
 ## Nguồn tham khảo
 
 - Đề bài thực hành số 2 của giảng viên.
-- [Mã nguồn hệ thống quản lý thi đấu thể thao – Nhóm 12](https://github.com/vunghia54/sports-management-system) (đối chiếu phiên bản TH8: 9048ea1).
+- [Mã nguồn hệ thống quản lý thi đấu thể thao – Nhóm 12](https://github.com/vunghia54/sports-management-system).
 
 Các dịch vụ được xây dựng dựa trên cấu trúc và nghiệp vụ của dự án nhóm với sự hỗ trợ của AI, phù hợp với phạm vi và yêu cầu của bài thực hành số 2.
