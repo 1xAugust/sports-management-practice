@@ -1,0 +1,3 @@
+[submodule "group-system"]
+	path = group-system
+	url = https://github.com/vunghia54/sports-management-system.git

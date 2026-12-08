@@ -1,3 +1,0 @@
-# Eureka
-
-Standalone service-registry :8761. All five business services register. Use group Spring Cloud 2025.1.4 with Boot 4.1.1 and the same disabled compatibility verifier setting; build/runtime tests are needed, disabling the check alone does not prove compatibility. Fast eviction and no self-preservation are lab-only. Heartbeat 5s, lease 10s, registry fetch 3s, eviction 3s; no guarantee of instantaneous failover. Consumer uses load-balanced RestClient with fixed logical service IDs; test profile alone uses stub URL. No automatic retry. Health details hidden. Probe protected by ORGANIZER/ADMIN, uses same internal API with service key as real match creation, obtains X-Instance-Id per response (no global mutable last instance).
